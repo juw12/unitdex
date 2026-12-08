@@ -1,0 +1,979 @@
+{
+ "source": "Sikumbang, BP Tapera (https://sikumbang.tapera.go.id/)",
+ "district_code": "217112",
+ "pulled_at": "2026-12-08T19:53+07:00",
+ "projects": [
+  {
+   "id": "BTM1210012020T002",
+   "register_name": "GESYA GREEN PARK",
+   "kind": "Rumah Tapak",
+   "district": "Batu Aji",
+   "village": "Tanjung Uncang",
+   "developer": "MASMA ANUGRAH SAIRO",
+   "association": "REI",
+   "latitude": "1.0661727777777779",
+   "longitude": "103.92269166666667",
+   "listed_subsidised_left": 22,
+   "listed_commercial_left": 26,
+   "house_types": [
+    {
+     "name": "36",
+     "kind": "subsidi",
+     "price": 156500000,
+     "building_m2": 36,
+     "land_m2": 72,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "SPANDEK",
+     "wall": "BATAKO, PLASTER, ACI HALUS, CAT LUAR DALAM",
+     "floor": "KERAMIK",
+     "foundation": "PLAT BETON SETEMPAT, SLOOF BETON",
+     "updated": "2021-09-01"
+    }
+   ],
+   "offices": [
+    {
+     "address": "RUKO HAWAII GARDEN BLOK B",
+     "number": "03",
+     "phone": "07787495600",
+     "whatsapp": "",
+     "email": "ptprimakaryaa@gmail.com",
+     "website": "www.ptprimakaryaasih.com",
+     "updated": "2020-07-08"
+    }
+   ],
+   "source_url": "https://sikumbang.tapera.go.id/lokasi-perumahan/BTM1210012020T002",
+   "units": {
+    "units_on_siteplan": 115,
+    "status_counts": {
+     "komersil": 26,
+     "subsidi": 22,
+     "terjual": 67
+    },
+    "last_sale_date": "2025-04-21",
+    "sales_by_year": {
+     "2021": 2,
+     "2022": 40,
+     "2023": 1,
+     "2024": 17,
+     "2025": 7
+    }
+   }
+  },
+  {
+   "id": "BTM1210012022T002",
+   "register_name": "PERUMAHAN CENTRAL RAYA TANJUNG UNCANG",
+   "kind": "Rumah Tapak",
+   "district": "Batu Aji",
+   "village": "Tanjung Uncang",
+   "developer": "BARELANG MEGA JAYA SEJATI",
+   "association": "REI",
+   "latitude": "1.062564",
+   "longitude": "103.917327",
+   "listed_subsidised_left": 2,
+   "listed_commercial_left": 0,
+   "house_types": [
+    {
+     "name": "28/66",
+     "kind": "subsidi",
+     "price": 156500000,
+     "building_m2": 28,
+     "land_m2": 66,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Spandek",
+     "wall": "Beton",
+     "floor": "Keramik",
+     "foundation": "Besi 10",
+     "updated": "2022-09-28"
+    },
+    {
+     "name": "28/66",
+     "kind": "subsidi",
+     "price": 173000000,
+     "building_m2": 28,
+     "land_m2": 66,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Spandek",
+     "wall": "Beton",
+     "floor": "Keramik",
+     "foundation": "Cakar Ayam",
+     "updated": "2024-01-31"
+    }
+   ],
+   "offices": [
+    {
+     "address": "Komplek Ruko Central Raya Blok B3",
+     "number": "3",
+     "phone": "08117787014",
+     "whatsapp": "",
+     "email": "central10x.centralrayatanjunguncang@gmail.com",
+     "website": "",
+     "updated": "2022-09-28"
+    }
+   ],
+   "source_url": "https://sikumbang.tapera.go.id/lokasi-perumahan/BTM1210012022T002",
+   "units": {
+    "units_on_siteplan": 12,
+    "status_counts": {
+     "subsidi": 2,
+     "terjual": 10
+    },
+    "last_sale_date": "2024-07-23",
+    "sales_by_year": {
+     "2022": 9,
+     "2024": 1
+    }
+   }
+  },
+  {
+   "id": "BTM1210012021T002",
+   "register_name": "PUTRA JAYA RESIDENCE CLUSTER I",
+   "kind": "Rumah Tapak",
+   "district": "Batu Aji",
+   "village": "Tanjung Uncang",
+   "developer": "PT PELITA TIMUR KARYA",
+   "association": "REI",
+   "latitude": "1.0833333333333333",
+   "longitude": "103.91055555555556",
+   "listed_subsidised_left": 12,
+   "listed_commercial_left": 0,
+   "house_types": [
+    {
+     "name": "28/72",
+     "kind": "subsidi",
+     "price": 138200000,
+     "building_m2": 28,
+     "land_m2": 72,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Rangka baja ringan, atap spandek",
+     "wall": "Batako press; Finish plester, aci, dan cat Dinding kamar mandi: Keramik 20x25 (tinggi: 1.50 m)",
+     "floor": "Keramik ruang tamu dan kamar 30x30 Keramik kamar mandi 20x20",
+     "foundation": "Pondasi setapak (beton bertulang)",
+     "updated": "2021-11-02"
+    },
+    {
+     "name": "28/78",
+     "kind": "subsidi",
+     "price": 142400000,
+     "building_m2": 28,
+     "land_m2": 78,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Rangka baja ringan, atap spandek",
+     "wall": "Batako press; Finish plester, aci, dan cat Dinding kamar mandi: Keramik 20x25 (tinggi: 1.50 m)",
+     "floor": "Keramik ruang tamu dan kamar 30x30 Keramik kamar mandi 20x20",
+     "foundation": "Pondasi setapak (beton bertulang)",
+     "updated": "2021-11-02"
+    }
+   ],
+   "offices": [
+    {
+     "address": "Jl. Bridgen Katamso Ruko Putra Jaya Blok A",
+     "number": "12",
+     "phone": "081325295198",
+     "whatsapp": "",
+     "email": "pjr@tjpgroup.id",
+     "website": "tjpgroup.id",
+     "updated": "2021-06-11"
+    }
+   ],
+   "source_url": "https://sikumbang.tapera.go.id/lokasi-perumahan/BTM1210012021T002",
+   "units": {
+    "units_on_siteplan": 23,
+    "status_counts": {
+     "subsidi": 12,
+     "terjual": 11
+    },
+    "last_sale_date": "2024-09-25",
+    "sales_by_year": {
+     "2022": 9,
+     "2023": 1,
+     "2024": 1
+    }
+   }
+  },
+  {
+   "id": "BTM1210012022T001",
+   "register_name": "Perumahan Central Raya",
+   "kind": "Rumah Tapak",
+   "district": "Batu Aji",
+   "village": "Tanjung Uncang",
+   "developer": "BARELANG MEGA JAYA SEJATI",
+   "association": "REI",
+   "latitude": "1.0642959722222223",
+   "longitude": "103.91612297222223",
+   "listed_subsidised_left": 1,
+   "listed_commercial_left": 0,
+   "house_types": [
+    {
+     "name": "30/72",
+     "kind": "subsidi",
+     "price": 156500000,
+     "building_m2": 30,
+     "land_m2": 72,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Spandek",
+     "wall": "Bata",
+     "floor": "Keramik",
+     "foundation": "Beton Bertulang",
+     "updated": "2022-02-15"
+    },
+    {
+     "name": "28/66",
+     "kind": "subsidi",
+     "price": 156500000,
+     "building_m2": 28,
+     "land_m2": 66,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Spandek",
+     "wall": "Bata",
+     "floor": "Keramik",
+     "foundation": "Beton Bertulang",
+     "updated": "2022-02-15"
+    },
+    {
+     "name": "28/72",
+     "kind": "subsidi",
+     "price": 156500000,
+     "building_m2": 28,
+     "land_m2": 72,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Spandek",
+     "wall": "Bata",
+     "floor": "Keramik",
+     "foundation": "Beton Bertulang",
+     "updated": "2022-02-15"
+    }
+   ],
+   "offices": [
+    {
+     "address": "Komp. Pertokoan Central Raya Blok B3",
+     "number": "1",
+     "phone": "08117787014",
+     "whatsapp": "",
+     "email": "barelangmegajayasejati@gmail.com",
+     "website": "",
+     "updated": "2021-12-02"
+    }
+   ],
+   "source_url": "https://sikumbang.tapera.go.id/lokasi-perumahan/BTM1210012022T001",
+   "units": {
+    "units_on_siteplan": 42,
+    "status_counts": {
+     "subsidi": 1,
+     "terjual": 41
+    },
+    "last_sale_date": "2022-12-14",
+    "sales_by_year": {
+     "2022": 41
+    }
+   }
+  },
+  {
+   "id": "BTM1210032022T001",
+   "register_name": "TAMAN LESTARI",
+   "kind": "Rumah Tapak",
+   "district": "Batu Aji",
+   "village": "Kibing",
+   "developer": "PT PUTRA JAYA BINTAN",
+   "association": "REI",
+   "latitude": "1.0540629722222223",
+   "longitude": "103.98127997222223",
+   "listed_subsidised_left": 64,
+   "listed_commercial_left": 18,
+   "house_types": [
+    {
+     "name": "27",
+     "kind": "subsidi",
+     "price": 156500000,
+     "building_m2": 27,
+     "land_m2": 66,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Spandek Rangka Atap Baja Ringan",
+     "wall": "Batako, Diplester, Aci Halus, Finishing Cat Luar Dalam",
+     "floor": "Keramik 30x30 & 20x20",
+     "foundation": "Pondasi Tapak Beton Bertulang",
+     "updated": "2022-08-25"
+    },
+    {
+     "name": "36",
+     "kind": "komersil",
+     "price": 220000000,
+     "building_m2": 36,
+     "land_m2": 72,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Spandek Rangka Atap Baja Ringan",
+     "wall": "Batako, Dipester, Aci Halus, Finishing Cat Luar Dalam",
+     "floor": "Keramik 30x30 & 20x20",
+     "foundation": "Pondasi Tapak Beton Bertulang",
+     "updated": "2022-08-25"
+    },
+    {
+     "name": "27/60",
+     "kind": "subsidi",
+     "price": 151500000,
+     "building_m2": 27,
+     "land_m2": 60,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Spandek Rangka Atap Baja Ringan",
+     "wall": "Batako, Diplester, Aci Halus, Finishing Cat Luar Dalam",
+     "floor": "Keramik 30x30 & 20x20",
+     "foundation": "Pondasi Tapak Beton Bertulang",
+     "updated": "2022-08-25"
+    },
+    {
+     "name": "27",
+     "kind": "subsidi",
+     "price": 173000000,
+     "building_m2": 27,
+     "land_m2": 60,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Spandek Rangka Atap Baja Ringan",
+     "wall": "Batako, Diplester, Aci Halus, Finishing Cat Luar Dalam",
+     "floor": "Keramik 60x60 & 30x30",
+     "foundation": "Pondasi Tapak Beton Bertulang",
+     "updated": "2026-05-06"
+    }
+   ],
+   "offices": [
+    {
+     "address": "RUKO TAMAN PESONA INDAH BLOK A",
+     "number": "5",
+     "phone": "081218169404",
+     "whatsapp": "",
+     "email": "putrajayabintann@gmail.com",
+     "website": "",
+     "updated": "2022-08-26"
+    },
+    {
+     "address": "PERUMAHAN TAMAN LESTARI BLOK E3",
+     "number": "1",
+     "phone": "081218169404",
+     "whatsapp": "",
+     "email": "putrajayabintann@gmail.com",
+     "website": "",
+     "updated": "2022-08-26"
+    },
+    {
+     "address": "Komplek srijaya abadi Blok H",
+     "number": "O8",
+     "phone": "0778452129",
+     "whatsapp": "",
+     "email": "putrajayabintann@gmail.com",
+     "website": "www.putrajayabintan.com",
+     "updated": "2022-07-28"
+    }
+   ],
+   "source_url": "https://sikumbang.tapera.go.id/lokasi-perumahan/BTM1210032022T001",
+   "units": {
+    "units_on_siteplan": 207,
+    "status_counts": {
+     "komersil": 18,
+     "komersil-terjual": 49,
+     "ready": 1,
+     "subsidi": 64,
+     "terjual": 75
+    },
+    "last_sale_date": "2025-11-04",
+    "sales_by_year": {
+     "2023": 40,
+     "2024": 11,
+     "2025": 24
+    }
+   }
+  },
+  {
+   "id": "BTM1210012020T001",
+   "register_name": "Putra Jaya Residence Cluster B",
+   "kind": "Rumah Tapak",
+   "district": "Batu Aji",
+   "village": "Tanjung Uncang",
+   "developer": "PT TRIAS JAYA PROPERTINDO",
+   "association": "REI",
+   "latitude": "1.0810955",
+   "longitude": "103.90652702777778",
+   "listed_subsidised_left": 38,
+   "listed_commercial_left": 0,
+   "house_types": [
+    {
+     "name": "28/72 (Standard)",
+     "kind": "subsidi",
+     "price": 155125000,
+     "building_m2": 28,
+     "land_m2": 72,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Rangka baja ringan, atap spandek",
+     "wall": "Batako press; Finish plester, aci, dan cat Dinding kamar mandi: Keramik 20x25 (tinggi: 1.50 m)",
+     "floor": "Keramik ruang tamu dan kamar 30x30 Keramik kamar mandi 20x20",
+     "foundation": "Pondasi setapak (beton bertulang)",
+     "updated": "2020-08-03"
+    },
+    {
+     "name": "28/90",
+     "kind": "subsidi",
+     "price": 173000000,
+     "building_m2": 28,
+     "land_m2": 90,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Rangka baja ringan, atap spandek",
+     "wall": "Batako press; Finish plester, aci, dan cat Dinding kamar mandi: Keramik 20x25 (tinggi: 1.50 m)",
+     "floor": "Keramik ruang tamu dan kamar 30x30 Keramik kamar mandi 20x20",
+     "foundation": "Pondasi setapak (beton bertulang)",
+     "updated": "2026-05-12"
+    }
+   ],
+   "offices": [
+    {
+     "address": "Jl. Bridgen Katamso, Ruko Putra Jaya Blok A",
+     "number": "12",
+     "phone": "0778 7495999",
+     "whatsapp": "",
+     "email": "pjrb@tjpgroup.id",
+     "website": "www.tjpgroup.id",
+     "updated": "2020-06-23"
+    }
+   ],
+   "source_url": "https://sikumbang.tapera.go.id/lokasi-perumahan/BTM1210012020T001",
+   "units": {
+    "units_on_siteplan": 174,
+    "status_counts": {
+     "ready": 1,
+     "subsidi": 38,
+     "terjual": 135
+    },
+    "last_sale_date": "2026-06-08",
+    "sales_by_year": {
+     "2020": 3,
+     "2021": 11,
+     "2022": 53,
+     "2023": 42,
+     "2024": 21,
+     "2025": 4,
+     "2026": 1
+    }
+   }
+  },
+  {
+   "id": "BTM1210012020T003",
+   "register_name": "PUTRA JAYA RESIDENCE CLUSTER G",
+   "kind": "Rumah Tapak",
+   "district": "Batu Aji",
+   "village": "Tanjung Uncang",
+   "developer": "PT PELITA TIMUR KARYA",
+   "association": "REI",
+   "latitude": "1.0772222222222223",
+   "longitude": "103.90722222222223",
+   "listed_subsidised_left": 10,
+   "listed_commercial_left": 5,
+   "house_types": [
+    {
+     "name": "28/72 (Standart)",
+     "kind": "subsidi",
+     "price": 156000000,
+     "building_m2": 28,
+     "land_m2": 72,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Rangka Atap Baja Ringan, Atap Spandek",
+     "wall": "Batako Press",
+     "floor": "Keramik Kamar Tidur dan Ruang Tamu ukuran 30x30, Keramik Kamar Mandi ukuran 20x20",
+     "foundation": "Setapak (Beton Bertulang)",
+     "updated": "2020-08-11"
+    },
+    {
+     "name": "28/88 (Hook Tengah)",
+     "kind": "komersil",
+     "price": 172000000,
+     "building_m2": 28,
+     "land_m2": 88,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Rangka Atap Baja Ringan",
+     "wall": "Batako Press",
+     "floor": "Keramik Kamar Tidur dan Ruang Tamu ukuran 30x30, Keramik Kamar Mandi ukuran 20x20",
+     "foundation": "Setapak (Beton Bertulang)",
+     "updated": "2020-08-10"
+    },
+    {
+     "name": "28/66 (Standart)",
+     "kind": "subsidi",
+     "price": 146000000,
+     "building_m2": 28,
+     "land_m2": 66,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Rangka Atap Baja Ringan",
+     "wall": "Batako Press",
+     "floor": "Keramik Kamar Tidur dan Ruang Tamu ukuran 30x30, Keramik Kamar Mandi ukuran 20x20",
+     "foundation": "Setapak (Beton Bertulang)",
+     "updated": "2020-08-10"
+    },
+    {
+     "name": "28/96 (Hook)",
+     "kind": "komersil",
+     "price": 178500000,
+     "building_m2": 28,
+     "land_m2": 96,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Rangka Atap Baja Ringan",
+     "wall": "Batako Press",
+     "floor": "Keramik Kamar Tidur dan Ruang Tamu ukuran 30x30, Keramik Kamar Mandi ukuran 20x20",
+     "foundation": "Setapak (Beton Bertulang)",
+     "updated": "2020-08-10"
+    },
+    {
+     "name": "28/120 (Hook)",
+     "kind": "komersil",
+     "price": 203700000,
+     "building_m2": 28,
+     "land_m2": 120,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Rangka Atap Baja Ringan",
+     "wall": "Batako Press",
+     "floor": "Keramik Kamar Tidur dan Ruang Tamu ukuran 30x30, Keramik Kamar Mandi ukuran 20x20",
+     "foundation": "Setapak (Beton Bertulang)",
+     "updated": "2020-08-10"
+    },
+    {
+     "name": "28/84 (Standard)",
+     "kind": "subsidi",
+     "price": 156000000,
+     "building_m2": 28,
+     "land_m2": 84,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Rangka Atap Baja Ringan, Atap Spandek",
+     "wall": "Batako Press",
+     "floor": "Keramik Kamar Tidur dan Ruang Tamu ukuran 30x30, Keramik Kamar Mandi ukuran 20x20",
+     "foundation": "Setapak (Beton Bertulang)",
+     "updated": "2021-06-11"
+    },
+    {
+     "name": "28/88 (Hook Tengah)",
+     "kind": "subsidi",
+     "price": 172000000,
+     "building_m2": 28,
+     "land_m2": 88,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Rangka Atap Baja Ringan",
+     "wall": "Batako Press",
+     "floor": "Keramik Kamar Tidur dan Ruang Tamu ukuran 30x30, Keramik Kamar Mandi ukuran 20x20",
+     "foundation": "Setapak (Beton Bertulang)",
+     "updated": "2025-12-12"
+    },
+    {
+     "name": "28/72",
+     "kind": "subsidi",
+     "price": 173000000,
+     "building_m2": 28,
+     "land_m2": 72,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Rangka Atap Baja Ringan, Atap Spandek",
+     "wall": "Batako Press",
+     "floor": "Keramik Kamar Tidur dan Ruang Tamu ukuran 30x30, Keramik Kamar Mandi ukuran 20x20",
+     "foundation": "Setapak (Beton Bertulang)",
+     "updated": "2026-05-12"
+    }
+   ],
+   "offices": [
+    {
+     "address": "Jl. Bridgen Katamso Ruko Putra Jaya Blok A",
+     "number": "12",
+     "phone": "081325295198",
+     "whatsapp": "",
+     "email": "pjr@tjpgroup.id",
+     "website": "tjpgroup.id",
+     "updated": "2021-06-11"
+    }
+   ],
+   "source_url": "https://sikumbang.tapera.go.id/lokasi-perumahan/BTM1210012020T003",
+   "units": {
+    "units_on_siteplan": 176,
+    "status_counts": {
+     "komersil": 5,
+     "komersil-terjual": 1,
+     "subsidi": 10,
+     "terjual": 160
+    },
+    "last_sale_date": "2026-06-08",
+    "sales_by_year": {
+     "2020": 121,
+     "2021": 15,
+     "2022": 7,
+     "2023": 7,
+     "2024": 2,
+     "2025": 8,
+     "2026": 1
+    }
+   }
+  },
+  {
+   "id": "BTM1210012020T004",
+   "register_name": "CENTRAL PARK RESIDENCE",
+   "kind": "Rumah Tapak",
+   "district": "Batu Aji",
+   "village": "Tanjung Uncang",
+   "developer": "PT CENTRAL INDO PROPERTINDO",
+   "association": "REI",
+   "latitude": "1.07",
+   "longitude": "103.92027777777778",
+   "listed_subsidised_left": 9,
+   "listed_commercial_left": 55,
+   "house_types": [
+    {
+     "name": "36/80,88 (Hook Pinggir)",
+     "kind": "komersil",
+     "price": 188400000,
+     "building_m2": 36,
+     "land_m2": 80,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Spandek Motif Genteng",
+     "wall": "Batako di Plester, Aci dan Cat",
+     "floor": "Keramik 30X30CM Mulia/Stara",
+     "foundation": "Tapak Beton Bertulang",
+     "updated": "2020-08-28"
+    },
+    {
+     "name": "42/123 (Hook Pinggir)",
+     "kind": "komersil",
+     "price": 306000000,
+     "building_m2": 40,
+     "land_m2": 123,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Spandek Motif Genteng",
+     "wall": "Batako di Plester, Aci dan di Cat",
+     "floor": "Keramik 30X30CM Mulia/Stara",
+     "foundation": "Tapak Beton Bertulang",
+     "updated": "2020-08-28"
+    },
+    {
+     "name": "36/72 (Standar)",
+     "kind": "subsidi",
+     "price": 136000000,
+     "building_m2": 36,
+     "land_m2": 72,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Spandek Motif Genteng",
+     "wall": "Batako di Plaster, Aci dan Cat",
+     "floor": "Keramik 30X30 Cm Mulia/Stara",
+     "foundation": "Tapak Beton Bertulang",
+     "updated": "2020-08-28"
+    },
+    {
+     "name": "36/84 (Hook Pinggir)",
+     "kind": "komersil",
+     "price": 192000000,
+     "building_m2": 36,
+     "land_m2": 84,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Spandek Motif Genteng",
+     "wall": "Batako di Plester, Aci dan Cat",
+     "floor": "Keramik 30X30CM Mulia/Stara",
+     "foundation": "Tapak Beton Bertulang",
+     "updated": "2020-08-28"
+    },
+    {
+     "name": "36/109,08 (Hook Pinggir)",
+     "kind": "komersil",
+     "price": 210000000,
+     "building_m2": 36,
+     "land_m2": 109,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Spandek Motif Genteng",
+     "wall": "Batako di Plester, Aci dan Cat",
+     "floor": "Keramik 30X30CM Mulia/Stara",
+     "foundation": "Tapak Beton Bertulang",
+     "updated": "2020-08-28"
+    },
+    {
+     "name": "42/90 (Coupel)",
+     "kind": "komersil",
+     "price": 276000000,
+     "building_m2": 42,
+     "land_m2": 90,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Spandek Motif Genteng",
+     "wall": "Batako di Plester, Aci, dan Cat",
+     "floor": "Keramik 30X30cm Mulia/Stara",
+     "foundation": "Tapak Beton Bertulang",
+     "updated": "2020-08-28"
+    },
+    {
+     "name": "42/90 (Hook Couple)",
+     "kind": "komersil",
+     "price": 290000000,
+     "building_m2": 42,
+     "land_m2": 106,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Spandek Motif Genteng",
+     "wall": "Batako di Plester, Aci, dan Cat",
+     "floor": "Keramik 30X30CM Mulia/Stara",
+     "foundation": "Tapak Beton Bertulang",
+     "updated": "2020-08-31"
+    },
+    {
+     "name": "36/72 (Standart)",
+     "kind": "komersil",
+     "price": 173000000,
+     "building_m2": 36,
+     "land_m2": 72,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Spandek Motif Genteng",
+     "wall": "Batako di Plaster, Aci dan Cat",
+     "floor": "Keramik 30X30 Cm Mulia/Stara",
+     "foundation": "Tapak Beton Bertulang",
+     "updated": "2024-05-22"
+    }
+   ],
+   "offices": [
+    {
+     "address": "RUKO SENAWANGI ASRI BLOK B",
+     "number": "07",
+     "phone": "0778 - 364720",
+     "whatsapp": "",
+     "email": "pt.cipbatam@gmail.com",
+     "website": "",
+     "updated": "2020-01-23"
+    }
+   ],
+   "source_url": "https://sikumbang.tapera.go.id/lokasi-perumahan/BTM1210012020T004",
+   "units": {
+    "units_on_siteplan": 348,
+    "status_counts": {
+     "dibooking": 2,
+     "komersil": 55,
+     "komersil-terjual": 186,
+     "subsidi": 9,
+     "terjual": 96
+    },
+    "last_sale_date": "2026-11-09",
+    "sales_by_year": {
+     "2020": 10,
+     "2021": 18,
+     "2023": 1,
+     "2024": 4,
+     "2025": 9,
+     "2026": 22
+    }
+   }
+  },
+  {
+   "id": "BTM1210012020T005",
+   "register_name": "Perumahan Barelang",
+   "kind": "Rumah Tapak",
+   "district": "Batu Aji",
+   "village": "Tanjung Uncang",
+   "developer": "BARELANG MEGA JAYA SEJATI",
+   "association": "REI",
+   "latitude": "1.0648794444444445",
+   "longitude": "103.91641416666667",
+   "listed_subsidised_left": 2,
+   "listed_commercial_left": 0,
+   "house_types": [
+    {
+     "name": "72/28",
+     "kind": "subsidi",
+     "price": 156500000,
+     "building_m2": 28,
+     "land_m2": 72,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "spandek 0.30",
+     "wall": "Batako diplester dan cat",
+     "floor": "Rabat Beton keramik 30x30",
+     "foundation": "Cakar ayam besi Dim.10 + cor",
+     "updated": "2021-02-03"
+    }
+   ],
+   "offices": [
+    {
+     "address": "Komplek Ruko Barelang Blok A",
+     "number": "12",
+     "phone": "08116918866",
+     "whatsapp": "",
+     "email": "bmjs_batam@yahoo.com",
+     "website": "www.centralrayagroup.com",
+     "updated": "2020-01-29"
+    }
+   ],
+   "source_url": "https://sikumbang.tapera.go.id/lokasi-perumahan/BTM1210012020T005",
+   "units": {
+    "units_on_siteplan": 24,
+    "status_counts": {
+     "subsidi": 2,
+     "terjual": 22
+    },
+    "last_sale_date": "2022-04-12",
+    "sales_by_year": {
+     "2021": 21,
+     "2022": 1
+    }
+   }
+  },
+  {
+   "id": "BTM1210042025T001",
+   "register_name": "CASA GRANDE RESIDENCE",
+   "kind": "Rumah Tapak",
+   "district": "Batu Aji",
+   "village": "Bukit Tempayan",
+   "developer": "PT MAHKOTA KARYA PERSADA",
+   "association": "REI",
+   "latitude": "1.0509327777777777",
+   "longitude": "103.95840777777778",
+   "listed_subsidised_left": 90,
+   "listed_commercial_left": 0,
+   "house_types": [
+    {
+     "name": "23/60",
+     "kind": "subsidi",
+     "price": 173000000,
+     "building_m2": 23,
+     "land_m2": 60,
+     "bedrooms": 1,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "SPANDEK",
+     "wall": "BATAKO DIPLESTER & ACI HALUS",
+     "floor": "KERAMIK 30X30 CM",
+     "foundation": "BETON BERTULANG",
+     "updated": "2025-09-15"
+    }
+   ],
+   "offices": [
+    {
+     "address": "PERUMAHAN CASA GRANDE RESIDENCE BLOK C",
+     "number": "15",
+     "phone": "082391183956",
+     "whatsapp": "",
+     "email": "mkp.properti77@gmail.com",
+     "website": "",
+     "updated": "2025-08-18"
+    }
+   ],
+   "source_url": "https://sikumbang.tapera.go.id/lokasi-perumahan/BTM1210042025T001",
+   "units": {
+    "units_on_siteplan": 272,
+    "status_counts": {
+     "dibooking": 20,
+     "ready": 3,
+     "subsidi": 90,
+     "terjual": 159
+    },
+    "last_sale_date": "2026-12-08",
+    "sales_by_year": {
+     "2025": 36,
+     "2026": 123
+    }
+   }
+  },
+  {
+   "id": "BTM1210012025T001",
+   "register_name": "Putra Jaya Residence Non Cluster F",
+   "kind": "Rumah Tapak",
+   "district": "Batu Aji",
+   "village": "Tanjung Uncang",
+   "developer": "PT TRIAS JAYA PROPERTINDO",
+   "association": "REI",
+   "latitude": "1.0795269444444444",
+   "longitude": "103.90753472222222",
+   "listed_subsidised_left": 1,
+   "listed_commercial_left": 0,
+   "house_types": [
+    {
+     "name": "28/78",
+     "kind": "subsidi",
+     "price": 173000000,
+     "building_m2": 28,
+     "land_m2": 78,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Rangka baja ringan, atap spandek",
+     "wall": "Batako press; Finish plester, aci, dan cat Dinding kamar mandi: Keramik 20x25 (tinggi: 1.50 m)",
+     "floor": "Keramik ruang tamu dan kamar 30x30 Keramik kamar mandi 20x20",
+     "foundation": "Pondasi setapak (beton bertulang)",
+     "updated": "2025-11-04"
+    }
+   ],
+   "offices": [
+    {
+     "address": "Jl. Raja Isa, Komplek Ruko Purimas Blok B No. 42, Kelurahan Teluk Tering, Kecamatan Batam Kota, Kota Batam, Kepulauan Riau 29461",
+     "number": "42",
+     "phone": "07787495999",
+     "whatsapp": "",
+     "email": "admpjr.tjpgroup@gmail.com",
+     "website": "https://triasgroup.id/",
+     "updated": "2025-09-24"
+    }
+   ],
+   "source_url": "https://sikumbang.tapera.go.id/lokasi-perumahan/BTM1210012025T001",
+   "units": {
+    "units_on_siteplan": 12,
+    "status_counts": {
+     "subsidi": 1,
+     "terjual": 11
+    },
+    "last_sale_date": "2026-09-18",
+    "sales_by_year": {
+     "2025": 2,
+     "2026": 9
+    }
+   }
+  }
+ ]
+}

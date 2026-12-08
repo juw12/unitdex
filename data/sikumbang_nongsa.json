@@ -1,0 +1,1177 @@
+{
+ "source": "Sikumbang, BP Tapera (https://sikumbang.tapera.go.id/)",
+ "district_code": "217104",
+ "pulled_at": "2026-12-08T19:53+07:00",
+ "projects": [
+  {
+   "id": "BTM0410022023T001",
+   "register_name": "GIA Residence",
+   "kind": "Rumah Tapak",
+   "district": "Nongsa",
+   "village": "Batu Besar",
+   "developer": "PT AGRAPANA KARUNIA ABADI",
+   "association": "REI",
+   "latitude": "1.1532029722222221",
+   "longitude": "104.11911297222221",
+   "listed_subsidised_left": 9,
+   "listed_commercial_left": 45,
+   "house_types": [
+    {
+     "name": "30/60",
+     "kind": "subsidi",
+     "price": 156500000,
+     "building_m2": 30,
+     "land_m2": 60,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Rangka Baja Ringan",
+     "wall": "Bataco, diplester, diaci, dicat",
+     "floor": "keramik 30 x 30 cm",
+     "foundation": "Pondasi Tapak, Beton Bertulang",
+     "updated": "2023-03-30"
+    },
+    {
+     "name": "36/90",
+     "kind": "komersil",
+     "price": 320500000,
+     "building_m2": 36,
+     "land_m2": 90,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Rangka Baja Ringan, Atap Spandek",
+     "wall": "Bataco, diplester, diaci, dicat",
+     "floor": "Keramik 40 x 40 cm",
+     "foundation": "Tapak 60 x 60 x 25 cm, Beton Bertulang",
+     "updated": "2023-04-01"
+    },
+    {
+     "name": "45/90",
+     "kind": "komersil",
+     "price": 389900000,
+     "building_m2": 45,
+     "land_m2": 90,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Genteng Metal",
+     "wall": "Batako press, diplester, diaci, dicat",
+     "floor": "Keramik 40 x 40 cm",
+     "foundation": "Pondasi Tapak, Beton Bertulang",
+     "updated": "2023-04-01"
+    }
+   ],
+   "offices": [
+    {
+     "address": "JL. PASUNDAN",
+     "number": "01",
+     "phone": "081268552877",
+     "whatsapp": "",
+     "email": "agrapana.ka05@gmail.com",
+     "website": "",
+     "updated": "2023-03-14"
+    }
+   ],
+   "source_url": "https://sikumbang.tapera.go.id/lokasi-perumahan/BTM0410022023T001",
+   "units": {
+    "units_on_siteplan": 177,
+    "status_counts": {
+     "komersil": 45,
+     "komersil-terjual": 3,
+     "subsidi": 9,
+     "terjual": 120
+    },
+    "last_sale_date": "2023-11-27",
+    "sales_by_year": {
+     "2023": 120
+    }
+   }
+  },
+  {
+   "id": "BTM0410012023T001",
+   "register_name": "PURI SASMAYA TAHAP II & TAHAP III",
+   "kind": "Rumah Tapak",
+   "district": "Nongsa",
+   "village": "Sambau",
+   "developer": "PT TRIAS JAYA PROPERTINDO",
+   "association": "REI",
+   "latitude": "1.1531239999999998",
+   "longitude": "104.11064999999999",
+   "listed_subsidised_left": 15,
+   "listed_commercial_left": 1,
+   "house_types": [
+    {
+     "name": "28/60 (Subsidi)",
+     "kind": "subsidi",
+     "price": 168000000,
+     "building_m2": 28,
+     "land_m2": 60,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Rangka Baja Ringan, Atap Metal Roof / Spandek",
+     "wall": "Bata Merah / Batako diplaster, diaci halus, finishing cat",
+     "floor": "Keramik",
+     "foundation": "Beton Bertulang",
+     "updated": "2023-08-18"
+    },
+    {
+     "name": "28/60 (Subsidi)",
+     "kind": "subsidi",
+     "price": 173000000,
+     "building_m2": 28,
+     "land_m2": 60,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Rangka Baja Ringan,ATap Metal Roof / Spandek",
+     "wall": "Bata MErah / Batako Diplaster,diaci halus, Finishing cat",
+     "floor": "Keramik",
+     "foundation": "Beton Bertulang",
+     "updated": "2026-05-05"
+    }
+   ],
+   "offices": [
+    {
+     "address": "RUKO PURIMAS BLOK BATAM KOTA - BATAM",
+     "number": "42-4",
+     "phone": "07787495999",
+     "whatsapp": "",
+     "email": "PS.TJPGROUP@GMAIL.COM",
+     "website": "tjpgroup.id",
+     "updated": "2023-08-15"
+    },
+    {
+     "address": "Perumahan Puri Sasmaya Kel. Sambau Kec. Nongsa - Batam",
+     "number": "A-12",
+     "phone": "07787495999",
+     "whatsapp": "",
+     "email": "PS.TJPGROUP@GMAIL.COM",
+     "website": "tjpgroup.id",
+     "updated": "2023-08-15"
+    }
+   ],
+   "source_url": "https://sikumbang.tapera.go.id/lokasi-perumahan/BTM0410012023T001",
+   "units": {
+    "units_on_siteplan": 380,
+    "status_counts": {
+     "komersil": 1,
+     "komersil-terjual": 3,
+     "komersil-tersedia": 1,
+     "ready": 1,
+     "subsidi": 15,
+     "terjual": 359
+    },
+    "last_sale_date": "2026-05-29",
+    "sales_by_year": {
+     "2023": 122,
+     "2024": 91,
+     "2025": 144,
+     "2026": 2
+    }
+   }
+  },
+  {
+   "id": "BTM0410032023T001",
+   "register_name": "ARMENDO RAYA",
+   "kind": "Rumah Tapak",
+   "district": "Nongsa",
+   "village": "Kabil",
+   "developer": "PUTRI ESTER PROPERTY",
+   "association": "REI",
+   "latitude": "1.0688827777777778",
+   "longitude": "104.12662194444444",
+   "listed_subsidised_left": 2,
+   "listed_commercial_left": 3,
+   "house_types": [
+    {
+     "name": "36",
+     "kind": "subsidi",
+     "price": 156500000,
+     "building_m2": 36,
+     "land_m2": 72,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "SPANDEK",
+     "wall": "BATAKO DIPLESTER",
+     "floor": "KERAMIK 30 CM MULIA",
+     "foundation": "TAPAK BETON BERTULANG",
+     "updated": "2023-06-08"
+    }
+   ],
+   "offices": [
+    {
+     "address": "Komplek Ruko Citra Indah Blok A5 No. 7 Batam Centre - Batam 29461",
+     "number": "7",
+     "phone": "0778 - 467775",
+     "whatsapp": "",
+     "email": "putriesterproperty@gmail.com",
+     "website": "-",
+     "updated": "2023-05-22"
+    }
+   ],
+   "source_url": "https://sikumbang.tapera.go.id/lokasi-perumahan/BTM0410032023T001",
+   "units": {
+    "units_on_siteplan": 142,
+    "status_counts": {
+     "komersil": 3,
+     "komersil-terjual": 137,
+     "subsidi": 2
+    },
+    "last_sale_date": null,
+    "sales_by_year": {}
+   }
+  },
+  {
+   "id": "BTM0410022022T001",
+   "register_name": "RENGGALI NONGSA",
+   "kind": "Rumah Tapak",
+   "district": "Nongsa",
+   "village": "Batu Besar",
+   "developer": "PINANG JAYA BERSAUDARA",
+   "association": "REI",
+   "latitude": "1.1605180277777778",
+   "longitude": "104.12825774999999",
+   "listed_subsidised_left": 34,
+   "listed_commercial_left": 0,
+   "house_types": [
+    {
+     "name": "30/66",
+     "kind": "subsidi",
+     "price": 156500000,
+     "building_m2": 36,
+     "land_m2": 66,
+     "bedrooms": 1,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "SPANDEK",
+     "wall": "BATAKO DAN ACI",
+     "floor": "KERAMIK 30X30",
+     "foundation": "BETON BERTULANG",
+     "updated": "2022-05-23"
+    },
+    {
+     "name": "36/72",
+     "kind": "subsidi",
+     "price": 173000000,
+     "building_m2": 36,
+     "land_m2": 72,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "SPANDEK",
+     "wall": "BATAKO",
+     "floor": "KERAMIK",
+     "foundation": "CAKAR AYAM",
+     "updated": "2025-03-12"
+    }
+   ],
+   "offices": [
+    {
+     "address": "Jalan Hang Jebat KM.3, Batu Besar, Nongsa, Batu Besar, Kecamatan Nongsa, Kota Batam, Kepulauan Riau 29465",
+     "number": "1",
+     "phone": "0778429429",
+     "whatsapp": "",
+     "email": "pinangjaya.bsd@gmail.com",
+     "website": "-",
+     "updated": "2022-05-20"
+    }
+   ],
+   "source_url": "https://sikumbang.tapera.go.id/lokasi-perumahan/BTM0410022022T001",
+   "units": {
+    "units_on_siteplan": 213,
+    "status_counts": {
+     "dibooking": 1,
+     "subsidi": 34,
+     "terjual": 178
+    },
+    "last_sale_date": "2025-04-11",
+    "sales_by_year": {
+     "2022": 90,
+     "2023": 83,
+     "2024": 4,
+     "2025": 1
+    }
+   }
+  },
+  {
+   "id": "BTM0410022020T001",
+   "register_name": "DEVELY RESIDENCE",
+   "kind": "Rumah Tapak",
+   "district": "Nongsa",
+   "village": "Batu Besar",
+   "developer": "PT MULIA REALTY BATINDO",
+   "association": "REI",
+   "latitude": "1.1530555555555555",
+   "longitude": "104.11583333333333",
+   "listed_subsidised_left": 0,
+   "listed_commercial_left": 14,
+   "house_types": [
+    {
+     "name": "Subsidi",
+     "kind": "subsidi",
+     "price": 156500000,
+     "building_m2": 30,
+     "land_m2": 60,
+     "bedrooms": 1,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Baja Ringan-Metal Roof",
+     "wall": "Batako Diplester",
+     "floor": "Aci Halus",
+     "foundation": "Beton bertulang",
+     "updated": "2020-04-07"
+    }
+   ],
+   "offices": [
+    {
+     "address": "TAMAN KOTA BALOI BLOK D",
+     "number": "1-3",
+     "phone": "0778-7437777",
+     "whatsapp": "",
+     "email": "mulia.realty@yahoo.com",
+     "website": "www.muliabatindogroup.com",
+     "updated": "2020-01-28"
+    }
+   ],
+   "source_url": "https://sikumbang.tapera.go.id/lokasi-perumahan/BTM0410022020T001",
+   "units": {
+    "units_on_siteplan": 278,
+    "status_counts": {
+     "komersil": 14,
+     "komersil-terjual": 28,
+     "ready": 1,
+     "terjual": 235
+    },
+    "last_sale_date": "2025-12-12",
+    "sales_by_year": {
+     "2020": 3,
+     "2021": 106,
+     "2022": 21,
+     "2023": 10,
+     "2024": 6,
+     "2025": 82
+    }
+   }
+  },
+  {
+   "id": "BTM0410022020T002",
+   "register_name": "BINTANG RAYA",
+   "kind": "Rumah Tapak",
+   "district": "Nongsa",
+   "village": "Batu Besar",
+   "developer": "MUTIARA BINTANG ARIES, PT",
+   "association": "REI",
+   "latitude": "1.1589297222222221",
+   "longitude": "104.12637305555555",
+   "listed_subsidised_left": 0,
+   "listed_commercial_left": 1,
+   "house_types": [
+    {
+     "name": "Rumah subsidi",
+     "kind": "subsidi",
+     "price": 156500000,
+     "building_m2": 36,
+     "land_m2": 72,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "spandek",
+     "wall": "batako plester aci",
+     "floor": "keramik",
+     "foundation": "beton bertulang",
+     "updated": "2020-08-12"
+    },
+    {
+     "name": "Rumah subsidi",
+     "kind": "subsidi",
+     "price": 156500000,
+     "building_m2": 36,
+     "land_m2": 72,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Spandek",
+     "wall": "Batako Aci Halus",
+     "floor": "keramik",
+     "foundation": "Foot Plate",
+     "updated": "2021-03-10"
+    },
+    {
+     "name": "Rumah subsidi",
+     "kind": "subsidi",
+     "price": 156500000,
+     "building_m2": 36,
+     "land_m2": 72,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Spandek",
+     "wall": "Batako Aci Halus",
+     "floor": "Keramik",
+     "foundation": "Foot Plate",
+     "updated": "2021-03-16"
+    }
+   ],
+   "offices": [
+    {
+     "address": "RUKO CITRA INDAH BLOK A5",
+     "number": "NO 7",
+     "phone": "0778467775",
+     "whatsapp": "",
+     "email": "mutiarabintangaries@gmail.com",
+     "website": "",
+     "updated": "2020-06-25"
+    }
+   ],
+   "source_url": "https://sikumbang.tapera.go.id/lokasi-perumahan/BTM0410022020T002",
+   "units": {
+    "units_on_siteplan": 94,
+    "status_counts": {
+     "komersil": 1,
+     "komersil-terjual": 83,
+     "terjual": 10
+    },
+    "last_sale_date": "2022-04-12",
+    "sales_by_year": {
+     "2020": 2,
+     "2021": 6,
+     "2022": 2
+    }
+   }
+  },
+  {
+   "id": "BTM0410012020T001",
+   "register_name": "Golden Park",
+   "kind": "Rumah Tapak",
+   "district": "Nongsa",
+   "village": "Sambau",
+   "developer": "PT. BATAM RIAU BERTUAH",
+   "association": "REI",
+   "latitude": "1.1627777777777777",
+   "longitude": "104.11472222222221",
+   "listed_subsidised_left": 30,
+   "listed_commercial_left": 35,
+   "house_types": [
+    {
+     "name": "30/60",
+     "kind": "subsidi",
+     "price": 156500000,
+     "building_m2": 30,
+     "land_m2": 60,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Spandek",
+     "wall": "Bata Press",
+     "floor": "Full Kramik",
+     "foundation": "Beton",
+     "updated": "2021-01-21"
+    },
+    {
+     "name": "36/72",
+     "kind": "komersil",
+     "price": 224500000,
+     "building_m2": 36,
+     "land_m2": 72,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Spandek",
+     "wall": "Bata Merah Press",
+     "floor": "Keramik",
+     "foundation": "Beton",
+     "updated": "2021-01-21"
+    }
+   ],
+   "offices": [
+    {
+     "address": "Muka Kuning Indah 2 Blok B1 No 7",
+     "number": "7",
+     "phone": "0811 777 596",
+     "whatsapp": "",
+     "email": "mandiri.property1@gmail.com",
+     "website": "",
+     "updated": "2020-04-22"
+    }
+   ],
+   "source_url": "https://sikumbang.tapera.go.id/lokasi-perumahan/BTM0410012020T001",
+   "units": {
+    "units_on_siteplan": 188,
+    "status_counts": {
+     "komersil": 35,
+     "komersil-terjual": 12,
+     "subsidi": 30,
+     "terjual": 111
+    },
+    "last_sale_date": "2022-04-27",
+    "sales_by_year": {
+     "2021": 109,
+     "2022": 2
+    }
+   }
+  },
+  {
+   "id": "BTM0410012021T001",
+   "register_name": "PURI SASMAYA",
+   "kind": "Rumah Tapak",
+   "district": "Nongsa",
+   "village": "Sambau",
+   "developer": "PT TRIAS JAYA PROPERTINDO",
+   "association": "REI",
+   "latitude": "1.155254972222222",
+   "longitude": "104.11063899999999",
+   "listed_subsidised_left": 31,
+   "listed_commercial_left": 30,
+   "house_types": [
+    {
+     "name": "28",
+     "kind": "subsidi",
+     "price": 156500000,
+     "building_m2": 28,
+     "land_m2": 66,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Rangka Baja Ringan, Atap Metal Roof / Spandek",
+     "wall": "Bata Merah diplaster, diaci halus, finishing cat",
+     "floor": "Keramik Ruang Tamu & Kamar 30x30",
+     "foundation": "Beton Bertulang",
+     "updated": "2021-01-28"
+    }
+   ],
+   "offices": [
+    {
+     "address": "Perumahan Puri Sasmaya Kel. Sambau Kec. Nongsa - Batam",
+     "number": "A-12",
+     "phone": "07787495999",
+     "whatsapp": "",
+     "email": "ps.tjpgroup@gmail.com",
+     "website": "tjpgroup.id",
+     "updated": "2023-06-13"
+    },
+    {
+     "address": "RUKO PURIMAS BLOK BATAM KOTA - BATAM",
+     "number": "42",
+     "phone": "07787495999",
+     "whatsapp": "",
+     "email": "ps.tjpgroup@gmail.com",
+     "website": "tjpgroup.id",
+     "updated": "2021-01-22"
+    }
+   ],
+   "source_url": "https://sikumbang.tapera.go.id/lokasi-perumahan/BTM0410012021T001",
+   "units": {
+    "units_on_siteplan": 196,
+    "status_counts": {
+     "komersil": 30,
+     "subsidi": 31,
+     "terjual": 135
+    },
+    "last_sale_date": "2023-03-02",
+    "sales_by_year": {
+     "2021": 92,
+     "2022": 40,
+     "2023": 3
+    }
+   }
+  },
+  {
+   "id": "BTM0410022020T003",
+   "register_name": "PRASETYA RESIDENCE",
+   "kind": "Rumah Tapak",
+   "district": "Nongsa",
+   "village": "Batu Besar",
+   "developer": "PT REXVIN PUTRA MANDIRI",
+   "association": "REI",
+   "latitude": "1.1588344997222222",
+   "longitude": "104.12160759999999",
+   "listed_subsidised_left": 171,
+   "listed_commercial_left": 0,
+   "house_types": [
+    {
+     "name": "36 SUBSIDI (KHUSUS POLDA)",
+     "kind": "subsidi",
+     "price": 156500000,
+     "building_m2": 36,
+     "land_m2": 60,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Spandek dengan Rangka Baja Ringan",
+     "wall": "Batako + Aci + Cat",
+     "floor": "Aci Halus",
+     "foundation": "Beton",
+     "updated": "2021-06-18"
+    },
+    {
+     "name": "28",
+     "kind": "subsidi",
+     "price": 156500000,
+     "building_m2": 28,
+     "land_m2": 60,
+     "bedrooms": 1,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Spandek dengan Rangka Baja Ringan",
+     "wall": "Batako + Aci + Cat",
+     "floor": "Aci Halus",
+     "foundation": "Beton",
+     "updated": "2021-06-18"
+    },
+    {
+     "name": "28",
+     "kind": "subsidi",
+     "price": 173000000,
+     "building_m2": 28,
+     "land_m2": 60,
+     "bedrooms": 1,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Spandek dengan Rangka Baja Ringan",
+     "wall": "Batako + Aci + Cat",
+     "floor": "Aci Halus",
+     "foundation": "Beton",
+     "updated": "2026-05-12"
+    },
+    {
+     "name": "36",
+     "kind": "subsidi",
+     "price": 173000000,
+     "building_m2": 36,
+     "land_m2": 60,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "SPANDEK DENGAN RANGKA BAJA RINGAN",
+     "wall": "BATAKO + ACI + CAT",
+     "floor": "ACI HALUS",
+     "foundation": "PONDASI TAPAK/BETON BERTULANG",
+     "updated": "2026-05-12"
+    }
+   ],
+   "offices": [
+    {
+     "address": "Komp.Ruko Palm Spring Blok B2",
+     "number": "6-8",
+     "phone": "0778 464909",
+     "whatsapp": "",
+     "email": "rexvin.corp@gmail.com",
+     "website": "",
+     "updated": "2020-09-17"
+    }
+   ],
+   "source_url": "https://sikumbang.tapera.go.id/lokasi-perumahan/BTM0410022020T003",
+   "units": {
+    "units_on_siteplan": 282,
+    "status_counts": {
+     "dibooking": 6,
+     "subsidi": 171,
+     "terjual": 105
+    },
+    "last_sale_date": "2026-12-07",
+    "sales_by_year": {
+     "2022": 5,
+     "2023": 7,
+     "2024": 4,
+     "2025": 48,
+     "2026": 41
+    }
+   }
+  },
+  {
+   "id": "BTM0410022024T001",
+   "register_name": "ANGSANA GADING",
+   "kind": "Rumah Tapak",
+   "district": "Nongsa",
+   "village": "Batu Besar",
+   "developer": "ANGSANA JAYA PROPERTI",
+   "association": "REI",
+   "latitude": "1.1486361111111112",
+   "longitude": "104.11413055555555",
+   "listed_subsidised_left": 3,
+   "listed_commercial_left": 106,
+   "house_types": [
+    {
+     "name": "30",
+     "kind": "subsidi",
+     "price": 173000000,
+     "building_m2": 30,
+     "land_m2": 60,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Spandek",
+     "wall": "Batako Aci Halus + Cat Finish",
+     "floor": "Keramik 40x40cm",
+     "foundation": "Pondasai Setempat / Foot Plat",
+     "updated": "2024-05-10"
+    },
+    {
+     "name": "30",
+     "kind": "komersil",
+     "price": 240000000,
+     "building_m2": 30,
+     "land_m2": 60,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Spandek",
+     "wall": "Batako Aci Halus + Cat Finish",
+     "floor": "Keramik 40x40cm",
+     "foundation": "Pondasi Setempat / Foot Plat",
+     "updated": "2024-05-10"
+    }
+   ],
+   "offices": [
+    {
+     "address": "ANGSANA GADING",
+     "number": "B-7",
+     "phone": "08117000539",
+     "whatsapp": "",
+     "email": "angsanajayaproperti@gmail.com",
+     "website": "",
+     "updated": "2024-04-22"
+    }
+   ],
+   "source_url": "https://sikumbang.tapera.go.id/lokasi-perumahan/BTM0410022024T001",
+   "units": {
+    "units_on_siteplan": 118,
+    "status_counts": {
+     "komersil": 106,
+     "ready": 1,
+     "subsidi": 3,
+     "terjual": 8
+    },
+    "last_sale_date": "2025-03-14",
+    "sales_by_year": {
+     "2024": 4,
+     "2025": 4
+    }
+   }
+  },
+  {
+   "id": "BTM0410012024T001",
+   "register_name": "Perumahan Yose Sade Perkasa",
+   "kind": "Rumah Tapak",
+   "district": "Nongsa",
+   "village": "Sambau",
+   "developer": "PT YOSE SADE PERKASA",
+   "association": "HIMPERRA",
+   "latitude": "1.1650694444444443",
+   "longitude": "104.12091388888888",
+   "listed_subsidised_left": 4,
+   "listed_commercial_left": 7,
+   "house_types": [
+    {
+     "name": "27",
+     "kind": "subsidi",
+     "price": 173000000,
+     "building_m2": 27,
+     "land_m2": 72,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Spandek",
+     "wall": "Batako, diplester, diaci, dan dicat",
+     "floor": "Keramik",
+     "foundation": "Beton bertulang",
+     "updated": "2024-05-23"
+    },
+    {
+     "name": "27",
+     "kind": "komersil",
+     "price": 295167000,
+     "building_m2": 27,
+     "land_m2": 108,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "spandek",
+     "wall": "bata plaster aci halus",
+     "floor": "keramik",
+     "foundation": "cor",
+     "updated": "2025-01-27"
+    }
+   ],
+   "offices": [
+    {
+     "address": "Perumahan Taman Yose Indah Blok A7",
+     "number": "8",
+     "phone": "081277073764",
+     "whatsapp": "",
+     "email": "ptyosesadeperkasa@gmail.com",
+     "website": "",
+     "updated": "2024-03-29"
+    }
+   ],
+   "source_url": "https://sikumbang.tapera.go.id/lokasi-perumahan/BTM0410012024T001",
+   "units": {
+    "units_on_siteplan": 30,
+    "status_counts": {
+     "dibooking": 2,
+     "komersil": 7,
+     "komersil-terjual": 1,
+     "subsidi": 4,
+     "terjual": 16
+    },
+    "last_sale_date": "2026-06-29",
+    "sales_by_year": {
+     "2025": 13,
+     "2026": 3
+    }
+   }
+  },
+  {
+   "id": "BTM0410022024T002",
+   "register_name": "CITRA NONGSA",
+   "kind": "Rumah Tapak",
+   "district": "Nongsa",
+   "village": "Batu Besar",
+   "developer": "PT BARUNA MAJU SEJAHTERA",
+   "association": "REI",
+   "latitude": "1.169753888888889",
+   "longitude": "104.12797972222222",
+   "listed_subsidised_left": 19,
+   "listed_commercial_left": 0,
+   "house_types": [
+    {
+     "name": "30",
+     "kind": "subsidi",
+     "price": 173000000,
+     "building_m2": 30,
+     "land_m2": 66,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Rangka Baja ringan atap spandek",
+     "wall": "Batako dinding plaster aci finishing cat",
+     "floor": "keramik 40x40",
+     "foundation": "Plat stempat dan Beton Bertulang",
+     "updated": "2024-08-06"
+    }
+   ],
+   "offices": [
+    {
+     "address": "KP.LEMBANG JAYA",
+     "number": "137",
+     "phone": "081266691386",
+     "whatsapp": "",
+     "email": "barunamajusejahtera@gmail.com",
+     "website": "",
+     "updated": "2024-07-15"
+    }
+   ],
+   "source_url": "https://sikumbang.tapera.go.id/lokasi-perumahan/BTM0410022024T002",
+   "units": {
+    "units_on_siteplan": 267,
+    "status_counts": {
+     "ready": 4,
+     "subsidi": 19,
+     "terjual": 244
+    },
+    "last_sale_date": "2026-11-03",
+    "sales_by_year": {
+     "2025": 224,
+     "2026": 20
+    }
+   }
+  },
+  {
+   "id": "BTM0410032025T001",
+   "register_name": "Puri Permai Residence",
+   "kind": "Rumah Tapak",
+   "district": "Nongsa",
+   "village": "Kabil",
+   "developer": "PT KUSUMA JAYA PROPERTI",
+   "association": "REI",
+   "latitude": "1.0819137",
+   "longitude": "104.11836309722221",
+   "listed_subsidised_left": 17,
+   "listed_commercial_left": 1,
+   "house_types": [
+    {
+     "name": "28/60",
+     "kind": "subsidi",
+     "price": 173000000,
+     "building_m2": 28,
+     "land_m2": 60,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "RANGKA BAJA RINGAN, ATAP METAL ROOF/ SPANDEK",
+     "wall": "BATAKO DIPLESTER & ACI HALUS, FINISHING CAT",
+     "floor": "KERAMIK 30X30 CM",
+     "foundation": "BETON BERTULANG",
+     "updated": "2025-03-04"
+    }
+   ],
+   "offices": [
+    {
+     "address": "Jl. Raja Isa, Komplek Ruko Purimas Blok B No. 42, Tlk. Tering, Kec. Batam Kota, Kota Batam, Kepulauan Riau 29461",
+     "number": "42",
+     "phone": "07787495999",
+     "whatsapp": "",
+     "email": "tjpgroup.admpp@gmail.com",
+     "website": "https://triasgroup.id/",
+     "updated": "2025-01-31"
+    }
+   ],
+   "source_url": "https://sikumbang.tapera.go.id/lokasi-perumahan/BTM0410032025T001",
+   "units": {
+    "units_on_siteplan": 166,
+    "status_counts": {
+     "komersil": 1,
+     "ready": 1,
+     "subsidi": 17,
+     "terjual": 147
+    },
+    "last_sale_date": "2026-07-28",
+    "sales_by_year": {
+     "2025": 126,
+     "2026": 21
+    }
+   }
+  },
+  {
+   "id": "BTM0410022025T001",
+   "register_name": "GREEN VIENNA RESIDENCE",
+   "kind": "Rumah Tapak",
+   "district": "Nongsa",
+   "village": "Batu Besar",
+   "developer": "PT MAHKOTA KARYA PERSADA",
+   "association": "REI",
+   "latitude": "1.1590049999999998",
+   "longitude": "104.11834277777777",
+   "listed_subsidised_left": 21,
+   "listed_commercial_left": 63,
+   "house_types": [
+    {
+     "name": "23",
+     "kind": "subsidi",
+     "price": 173000000,
+     "building_m2": 23,
+     "land_m2": 60,
+     "bedrooms": 1,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "RANGKA BAJA RINGAN, ATAP METAL ROOF/ SPANDEK",
+     "wall": "BATAKO DIPLESTER & ACI HALUS, FINISHING CAT",
+     "floor": "KERAMIK 30X30 CM",
+     "foundation": "BETON BERTULANG",
+     "updated": "2025-08-22"
+    }
+   ],
+   "offices": [
+    {
+     "address": "PERUMAHAN GREEN VIENNA RESIDENCE",
+     "number": "-",
+     "phone": "085376799707",
+     "whatsapp": "",
+     "email": "mkp.properti77@gmail.com",
+     "website": "https://mahkotapropertygroup.com/",
+     "updated": "2025-08-13"
+    }
+   ],
+   "source_url": "https://sikumbang.tapera.go.id/lokasi-perumahan/BTM0410022025T001",
+   "units": {
+    "units_on_siteplan": 204,
+    "status_counts": {
+     "dibooking": 5,
+     "komersil": 63,
+     "ready": 6,
+     "subsidi": 21,
+     "terjual": 109
+    },
+    "last_sale_date": "2026-12-07",
+    "sales_by_year": {
+     "2025": 37,
+     "2026": 72
+    }
+   }
+  },
+  {
+   "id": "BTM0410022025T002",
+   "register_name": "GESYA INFINITY",
+   "kind": "Rumah Tapak",
+   "district": "Nongsa",
+   "village": "Batu Besar",
+   "developer": "PT PUTRA INHU MANDIRI",
+   "association": "REI",
+   "latitude": "1.1494369444444443",
+   "longitude": "104.09797499999999",
+   "listed_subsidised_left": 0,
+   "listed_commercial_left": 0,
+   "house_types": [
+    {
+     "name": "30",
+     "kind": "subsidi",
+     "price": 173000000,
+     "building_m2": 30,
+     "land_m2": 60,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "SPANDEK",
+     "wall": "BATAKO, PLASTER, ACI HALUS, CAT LUAR DALAM",
+     "floor": "KERAMIK",
+     "foundation": "PLAT BETON SETEMPAT + SLOOF BETON",
+     "updated": "2025-09-22"
+    }
+   ],
+   "offices": [
+    {
+     "address": "RUKO ALEXANDRIA BLOK B8",
+     "number": "2-3",
+     "phone": "07784173159",
+     "whatsapp": "",
+     "email": "putrainhumandiri@gmail.com",
+     "website": "gesyagroup.id",
+     "updated": "2025-09-22"
+    }
+   ],
+   "source_url": "https://sikumbang.tapera.go.id/lokasi-perumahan/BTM0410022025T002",
+   "units": {
+    "units_on_siteplan": 220,
+    "status_counts": {
+     "ready": 9,
+     "terjual": 211
+    },
+    "last_sale_date": "2026-09-15",
+    "sales_by_year": {
+     "2025": 190,
+     "2026": 21
+    }
+   }
+  },
+  {
+   "id": "BTM0410012025T001",
+   "register_name": "RHABAYU ALTURA",
+   "kind": "Rumah Tapak",
+   "district": "Nongsa",
+   "village": "Sambau",
+   "developer": "PT KURNIA TANJUNG SAKTI",
+   "association": "HIMPERRA",
+   "latitude": "1.1505777777777777",
+   "longitude": "104.09627694444444",
+   "listed_subsidised_left": 18,
+   "listed_commercial_left": 40,
+   "house_types": [
+    {
+     "name": "30/60",
+     "kind": "subsidi",
+     "price": 173000000,
+     "building_m2": 30,
+     "land_m2": 60,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Spandek",
+     "wall": "Batako plester finishing cat",
+     "floor": "Keramik",
+     "foundation": "Beton bertulang",
+     "updated": "2025-11-06"
+    },
+    {
+     "name": "42/84",
+     "kind": "komersil",
+     "price": 275000000,
+     "building_m2": 42,
+     "land_m2": 84,
+     "bedrooms": 2,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "Spandek",
+     "wall": "Batako plester finishing cat",
+     "floor": "Keramik",
+     "foundation": "Beton bertulang",
+     "updated": "2025-11-06"
+    }
+   ],
+   "offices": [
+    {
+     "address": "Komplek Pertokoan Kuda Putih Blok A",
+     "number": "2",
+     "phone": "0778433944",
+     "whatsapp": "",
+     "email": "kurniatanjung22@gmail.com",
+     "website": "www.rhabayu@gmail.com",
+     "updated": "2025-11-03"
+    }
+   ],
+   "source_url": "https://sikumbang.tapera.go.id/lokasi-perumahan/BTM0410012025T001",
+   "units": {
+    "units_on_siteplan": 143,
+    "status_counts": {
+     "dibooking": 1,
+     "komersil": 40,
+     "ready": 3,
+     "subsidi": 18,
+     "terjual": 81
+    },
+    "last_sale_date": "2026-11-03",
+    "sales_by_year": {
+     "2025": 30,
+     "2026": 51
+    }
+   }
+  },
+  {
+   "id": "BTM0410022026T001",
+   "register_name": "RENGGALI KHALIFA",
+   "kind": "Rumah Tapak",
+   "district": "Nongsa",
+   "village": "Batu Besar",
+   "developer": "PT INDO PERMATA AYU",
+   "association": "REI",
+   "latitude": "1.148684",
+   "longitude": "104.10641199999999",
+   "listed_subsidised_left": 143,
+   "listed_commercial_left": 0,
+   "house_types": [
+    {
+     "name": "30/60",
+     "kind": "subsidi",
+     "price": 173000000,
+     "building_m2": 30,
+     "land_m2": 60,
+     "bedrooms": 1,
+     "bathrooms": 1,
+     "floors": 1,
+     "roof": "BAJA RINGAN",
+     "wall": "BATAKO",
+     "floor": "KERAMIK",
+     "foundation": "BETON BERTULANG",
+     "updated": "2026-08-12"
+    }
+   ],
+   "offices": [
+    {
+     "address": "jalan Raden Fatah, Komplek Nagoya Gateway Blok D",
+     "number": "05",
+     "phone": "0811-691-882",
+     "whatsapp": "",
+     "email": "pt.aviaripratamabatam@gmail.com",
+     "website": "-",
+     "updated": "2026-06-26"
+    }
+   ],
+   "source_url": "https://sikumbang.tapera.go.id/lokasi-perumahan/BTM0410022026T001",
+   "units": {
+    "units_on_siteplan": 202,
+    "status_counts": {
+     "dibooking": 1,
+     "ready": 35,
+     "subsidi": 143,
+     "terjual": 23
+    },
+    "last_sale_date": "2026-12-01",
+    "sales_by_year": {
+     "2026": 23
+    }
+   }
+  }
+ ]
+}

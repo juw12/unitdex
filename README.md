@@ -1,6 +1,7 @@
 # Unitdex
 
-Real prices for new homes in Batam, one district at a time. First district: Sekupang.
+Real prices for new homes in Batam, by district: Sekupang, Sei Beduk, Sagulung, Nongsa and Batu Aji
+(the five districts that have projects in the public housing register).
 
 Live: https://juw12.github.io/unitdex/
 
@@ -24,9 +25,16 @@ Only counts per status and dates are kept. No per-unit rows and no buyer data ar
 ## Refresh
 
 ```
-python tools/pull_sikumbang.py 217103 sekupang   # about 80 seconds
-python build.py                                  # writes docs/
+python tools/pull_sikumbang.py 217103 sekupang    # one to two minutes each
+python tools/pull_sikumbang.py 217107 sei-beduk
+python tools/pull_sikumbang.py 217111 sagulung
+python tools/pull_sikumbang.py 217104 nongsa
+python tools/pull_sikumbang.py 217112 batu-aji
+python build.py                                   # writes docs/
 ```
+
+Districts are listed in `data/site.json` under `districts`. A district gets pages once its
+`data/sikumbang_<slug>.json` exists.
 
 Settings are in `data/site.json`. The site stays `noindex` until `indexable` is true and a contact
 WhatsApp number is set.

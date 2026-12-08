@@ -179,9 +179,13 @@ def load_register_projects(snapshot: dict, today: date) -> list[dict]:
     return projects
 
 
-def load_city_list() -> dict[str, list[dict]]:
+def load_city_list(district_slug: str) -> dict[str, list[dict]]:
+    """Estate names from the city's own list, by village. Empty when no list was saved for the district."""
     by_village: dict[str, list[dict]] = {}
-    with (DATA / "city_list_sekupang.csv").open(encoding="utf-8", newline="") as handle:
+    path = DATA / f"city_list_{district_slug}.csv"
+    if not path.exists():
+        return by_village
+    with path.open(encoding="utf-8", newline="") as handle:
         for row in csv.DictReader(handle):
             by_village.setdefault(row["kelurahan"].title(), []).append(row)
     return by_village
@@ -193,14 +197,44 @@ def load_city_list() -> dict[str, list[dict]]:
 class Site:
     def __init__(self) -> None:
         self.settings = load_json("site.json")
-        self.snapshot = load_json("sikumbang_sekupang.json")
-        self.pulled = self.snapshot["pulled_at"][:10]
-        self.today = date.fromisoformat(self.pulled)
-        self.projects = load_register_projects(self.snapshot, self.today)
         self.developer_pages = load_json("developer_pages.json")
         self.counts = load_json("register_counts_batam.json")
-        self.city_list = load_city_list()
         self.written: list[str] = []
+
+        # One area per district that has a saved register snapshot (data/sikumbang_<slug>.json).
+        self.areas: list[dict] = []
+        for district in self.settings["districts"]:
+            snapshot_path = DATA / f"sikumbang_{district['slug']}.json"
+            if not snapshot_path.exists():
+                continue
+            snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
+            pulled = snapshot["pulled_at"][:10]
+            self.areas.append(
+                {
+                    "slug": district["slug"],
+                    "name": district["name"],
+                    "snapshot": snapshot,
+                    "pulled": pulled,
+                    "projects": load_register_projects(snapshot, date.fromisoformat(pulled)),
+                    "developer_projects": [
+                        project
+                        for project in self.developer_pages["projects"]
+                        if project.get("district", "sekupang") == district["slug"]
+                    ],
+                    "city_list": load_city_list(district["slug"]),
+                }
+            )
+        self.today = max(date.fromisoformat(area["pulled"]) for area in self.areas)
+        self.use_area(self.areas[0])
+
+    def use_area(self, area: dict) -> None:
+        """Point the page builders at one district."""
+        self.area = area
+        self.snapshot = area["snapshot"]
+        self.pulled = area["pulled"]
+        self.projects = area["projects"]
+        self.developer_projects = area["developer_projects"]
+        self.city_list = area["city_list"]
 
     # -- shell
 
@@ -229,7 +263,7 @@ class Site:
   <div class="wrap">
     <a class="brand" href="{root}">Unit<span>dex</span></a>
     <nav aria-label="Menu utama">
-      <a href="{root}sekupang/">Sekupang</a>
+      <a href="{root}#kecamatan">Kecamatan</a>
       <a href="{root}cara-cek/">Cara kami mengecek</a>
       <a href="{root}developer/">Untuk developer</a>
     </nav>
@@ -383,8 +417,10 @@ dibuka {date_id(rules["opened_on"])}. Bank tetap memeriksa riwayat kredit dan ke
 
     def build_area(self) -> None:
         projects = self.projects
-        developer_projects = self.developer_pages["projects"]
+        developer_projects = self.developer_projects
         rules = self.settings["flpp"]
+        area_name = self.area["name"]
+        area_slug = self.area["slug"]
 
         unsold_subsidised = sum(p["unsold_subsidised"] for p in projects)
         unsold_commercial = sum(p["unsold_commercial"] for p in projects)
@@ -403,20 +439,51 @@ dibuka {date_id(rules["opened_on"])}. Bank tetap memeriksa riwayat kredit dan ke
             )
             city_sections.append(f"<details><summary>{esc(village)} ({len(rows)})</summary><ul>{items}</ul></details>")
 
-        body = f"""<p class="crumbs"><a href="../">Unitdex</a> / Sekupang</p>
-<h1>Rumah baru di Sekupang, Batam</h1>
-<p class="lede">{len(projects)} proyek dari register pemerintah dan {len(developer_projects)} proyek komersil dari
-situs developer, dengan harga, sisa unit dan tanggal penjualan terakhir yang tercatat.</p>
+        if developer_projects:
+            lede = (
+                f"{len(projects)} proyek dari register pemerintah dan {len(developer_projects)} proyek komersil dari "
+                "situs developer, dengan harga, sisa unit dan tanggal penjualan terakhir yang tercatat."
+            )
+            taken = (
+                f"Angka diambil dari Sikumbang (BP Tapera) pada {date_id(self.pulled)} dan dari situs developer pada "
+                f"{date_id(self.developer_pages['opened_on'])}."
+            )
+            developer_section = f"""<h2>Proyek komersil dari situs developer</h2>
+<p>{len(developer_projects)} proyek yang halaman resminya bisa kami buka. Daftar ini belum lengkap: banyak developer di
+{esc(area_name)} hanya memasang harga di brosur gambar, Facebook atau WhatsApp.</p>
+<ul class="cards">
+{"".join(self.developer_card(project) for project in developer_projects)}
+</ul>"""
+        else:
+            lede = (
+                f"{len(projects)} proyek dari register pemerintah, dengan harga, sisa unit dan tanggal penjualan "
+                "terakhir yang tercatat."
+            )
+            taken = f"Angka diambil dari Sikumbang (BP Tapera) pada {date_id(self.pulled)}."
+            developer_section = f"""<h2>Proyek komersil</h2>
+<p>Belum ada. Halaman ini baru memuat proyek yang ada di register pemerintah, yang terutama menjual rumah subsidi.
+Proyek komersil di {esc(area_name)} ditambahkan setelah developernya mengirim price list.</p>"""
+
+        if city_sections:
+            city_section = f"""<h2>Semua {city_total} perumahan {esc(area_name)} di daftar Pemko Batam</h2>
+<p>Daftar perumahan dari Dinas Perumahan Kota Batam (Geoportal Hang Jebat), termasuk perumahan lama yang sudah habis
+terjual. Nama developer ditulis seperti di daftar itu.</p>
+{"".join(city_sections)}"""
+        else:
+            city_section = ""
+
+        body = f"""<p class="crumbs"><a href="../">Unitdex</a> / {esc(area_name)}</p>
+<h1>Rumah baru di {esc(area_name)}, Batam</h1>
+<p class="lede">{lede}</p>
 
 <div class="status">
-  <p><strong>Belum ada halaman yang dicek developer.</strong> Angka diambil dari Sikumbang (BP Tapera) pada
-  {date_id(self.pulled)} dan dari situs developer pada {date_id(self.developer_pages["opened_on"])}.
+  <p><strong>Belum ada halaman yang dicek developer.</strong> {taken}
   Developer mengisi register itu sendiri, jadi sebagian angka sudah lama.</p>
 </div>
 
 <div class="figures">
   <div class="figure"><div class="label">Proyek di register</div><div class="value">{len(projects)}</div>
-    <div class="note">Sikumbang, Kecamatan Sekupang</div></div>
+    <div class="note">Sikumbang, Kecamatan {esc(area_name)}</div></div>
   <div class="figure"><div class="label">Subsidi belum terjual</div><div class="value">{whole(unsold_subsidised)}</div>
     <div class="note">kavling, dibangun, ready stock</div></div>
   <div class="figure"><div class="label">Komersil belum terjual</div><div class="value">{whole(unsold_commercial)}</div>
@@ -443,17 +510,9 @@ menjual di bawah batas, tetapi angka lama biasanya berarti register belum diperb
 {"".join(self.card(project) for project in projects)}
 </ul>
 
-<h2>Proyek komersil dari situs developer</h2>
-<p>Tiga proyek yang halaman resminya bisa kami buka. Daftar ini belum lengkap: banyak developer di Sekupang
-hanya memasang harga di brosur gambar, Facebook atau WhatsApp.</p>
-<ul class="cards">
-{"".join(self.developer_card(project) for project in developer_projects)}
-</ul>
+{developer_section}
 
-<h2>Semua {city_total} perumahan Sekupang di daftar Pemko Batam</h2>
-<p>Daftar perumahan dari Dinas Perumahan Kota Batam (Geoportal Hang Jebat), termasuk perumahan lama yang sudah habis
-terjual. Nama developer ditulis seperti di daftar itu.</p>
-{"".join(city_sections)}
+{city_section}
 
 <section class="claim">
   <h3>Proyek Anda belum ada, atau angkanya salah?</h3>
@@ -463,11 +522,11 @@ terjual. Nama developer ditulis seperti di daftar itu.</p>
 </section>
 """
         self.write(
-            "sekupang/index.html",
+            f"{area_slug}/index.html",
             self.layout(
-                title="Rumah baru di Sekupang, Batam: harga dan sisa unit | Unitdex",
+                title=f"Rumah baru di {area_name}, Batam: harga dan sisa unit | Unitdex",
                 description=(
-                    f"{len(projects)} proyek rumah baru di Sekupang dari register Sikumbang dengan harga, sisa unit "
+                    f"{len(projects)} proyek rumah baru di {area_name} dari register Sikumbang dengan harga, sisa unit "
                     f"dan penjualan terakhir. Data {date_id(self.pulled)}."
                 ),
                 body=body,
@@ -544,9 +603,9 @@ terjual. Nama developer ditulis seperti di daftar itu.</p>
                 "Bisa berarti proyek sudah tidak dipasarkan, atau developer belum memperbarui datanya.</p>"
             )
 
-        body = f"""<p class="crumbs"><a href="../../">Unitdex</a> / <a href="../">Sekupang</a> / {esc(project["name"])}</p>
+        body = f"""<p class="crumbs"><a href="../../">Unitdex</a> / <a href="../">{esc(self.area["name"])}</a> / {esc(project["name"])}</p>
 <h1>{esc(project["name"])}</h1>
-<p class="lede">{esc(project["developer_name"])} · Kelurahan {esc(project["village"])}, Sekupang, Batam</p>
+<p class="lede">{esc(project["developer_name"])} · Kelurahan {esc(project["village"])}, {esc(self.area["name"])}, Batam</p>
 
 <div class="status">
   <p><strong>Belum dicek developer.</strong> Semua angka di halaman ini dari Sikumbang, register perumahan BP Tapera,
@@ -606,9 +665,9 @@ pribadi; minta kuitansi atas nama perusahaan developer.</p>
         prices = project["subsidised_prices"] + project["commercial_prices"]
         price_phrase = f"harga di register mulai {rupiah(min(prices))}" if prices else "harga belum tertulis"
         self.write(
-            f"sekupang/{project['slug']}/index.html",
+            f"{self.area['slug']}/{project['slug']}/index.html",
             self.layout(
-                title=f"{project['name']}, Sekupang: harga dan sisa unit | Unitdex",
+                title=f"{project['name']}, {self.area['name']}: harga dan sisa unit | Unitdex",
                 description=(
                     f"{project['name']} oleh {project['developer_name']} di {project['village']}, Batam: {price_phrase}, "
                     f"{project['unsold_subsidised'] + project['unsold_commercial']} unit belum terjual. "
@@ -644,9 +703,9 @@ pribadi; minta kuitansi atas nama perusahaan developer.</p>
         price_value = rupiah(project["price_from"]) if project["price_from"] else "tidak ditampilkan"
         price_label = "Harga mulai" if project["price_from"] else "Harga"
 
-        body = f"""<p class="crumbs"><a href="../../">Unitdex</a> / <a href="../">Sekupang</a> / {esc(project["name"])}</p>
+        body = f"""<p class="crumbs"><a href="../../">Unitdex</a> / <a href="../">{esc(self.area["name"])}</a> / {esc(project["name"])}</p>
 <h1>{esc(project["name"])}</h1>
-<p class="lede">{esc(project["developer"])} · {esc(project["area_as_written"])}, Sekupang, Batam</p>
+<p class="lede">{esc(project["developer"])} · {esc(project["area_as_written"])}, {esc(self.area["name"])}, Batam</p>
 
 <div class="status">
   <p><strong>Belum dicek developer.</strong> Halaman ini hanya memuat apa yang tertulis di situs resmi developer,
@@ -687,42 +746,60 @@ pribadi; minta kuitansi atas nama perusahaan developer.</p>
 """
         price_phrase = f"harga mulai {rupiah(project['price_from'])}" if project["price_from"] else "harga tidak ditampilkan"
         self.write(
-            f"sekupang/{project['slug']}/index.html",
+            f"{self.area['slug']}/{project['slug']}/index.html",
             self.layout(
-                title=f"{project['name']}, Sekupang | Unitdex",
-                description=f"{project['name']} oleh {project['developer']} di Sekupang, Batam: {price_phrase} di situs developer.",
+                title=f"{project['name']}, {self.area['name']} | Unitdex",
+                description=f"{project['name']} oleh {project['developer']} di {self.area['name']}, Batam: {price_phrase} di situs developer.",
                 body=body,
                 depth=2,
             ),
         )
 
     def build_home(self) -> None:
-        projects = self.projects
-        counts = self.counts
-        unsold = sum(p["unsold_subsidised"] + p["unsold_commercial"] for p in projects)
-        total_pages = len(projects) + len(self.developer_pages["projects"])
-        other_areas = "".join(
-            f'<li><div class="name">{esc(district)}</div><div class="small">{count} proyek di register. Belum dibuka.</div></li>'
-            for district, count in counts["by_district"].items()
-            if district.lower() != "sekupang"
+        register_pages = sum(len(area["projects"]) for area in self.areas)
+        developer_site_pages = sum(len(area["developer_projects"]) for area in self.areas)
+        total_pages = register_pages + developer_site_pages
+        unsold = sum(
+            project["unsold_subsidised"] + project["unsold_commercial"] for area in self.areas for project in area["projects"]
         )
+        active = sum(
+            1
+            for area in self.areas
+            for project in area["projects"]
+            if project["days_since_sale"] is not None and project["days_since_sale"] <= 90
+        )
+        latest_pull = max(area["pulled"] for area in self.areas)
+
+        area_items = []
+        for area in self.areas:
+            pages_here = len(area["projects"]) + len(area["developer_projects"])
+            unsold_here = sum(project["unsold_subsidised"] + project["unsold_commercial"] for project in area["projects"])
+            active_here = sum(
+                1 for project in area["projects"] if project["days_since_sale"] is not None and project["days_since_sale"] <= 90
+            )
+            area_items.append(
+                f'<li class="open"><a class="name" href="{area["slug"]}/">{esc(area["name"])}</a>'
+                f'<div class="small">{pages_here} proyek, {whole(unsold_here)} unit belum terjual menurut register. '
+                f"{active_here} proyek ada penjualan 90 hari terakhir.</div></li>"
+            )
+
         body = f"""<section class="hero">
   <p class="eyebrow">Indeks rumah baru Batam</p>
   <h1>{esc(self.settings["tagline_id"])}</h1>
-  <p class="lede">Unitdex mendaftar setiap proyek rumah baru di Batam, per kecamatan: harga per tipe, sisa unit,
-  dan tanggal data itu diambil. Gratis untuk pencari rumah. Mulai dari Sekupang.</p>
-  <a class="button" href="sekupang/">Lihat {total_pages} proyek di Sekupang</a>
+  <p class="lede">Unitdex mendaftar proyek rumah baru di Batam, per kecamatan: harga per tipe, sisa unit,
+  dan tanggal data itu diambil. Gratis untuk pencari rumah.</p>
+  <a class="button" href="#kecamatan">Lihat {total_pages} proyek di {len(self.areas)} kecamatan</a>
 </section>
 
 <div class="figures">
-  <div class="figure"><div class="label">Proyek Sekupang</div><div class="value">{total_pages}</div>
-    <div class="note">{len(projects)} dari register, {len(self.developer_pages["projects"])} dari situs developer</div></div>
+  <div class="figure"><div class="label">Proyek</div><div class="value">{total_pages}</div>
+    <div class="note">{register_pages} dari register, {developer_site_pages} dari situs developer</div></div>
   <div class="figure"><div class="label">Unit belum terjual</div><div class="value">{whole(unsold)}</div>
-    <div class="note">menurut register, {date_id(self.pulled)}</div></div>
+    <div class="note">menurut register, {date_id(latest_pull)}</div></div>
+  <div class="figure"><div class="label">Proyek aktif</div><div class="value">{active}</div>
+    <div class="note">ada penjualan 90 hari terakhir</div></div>
   <div class="figure"><div class="label">Dicek developer</div><div class="value">0</div>
     <div class="note">situs baru dibuka</div></div>
-  <div class="figure"><div class="label">Proyek Batam di register</div><div class="value">{counts["total_projects"]}</div>
-    <div class="note">Sikumbang, BP Tapera</div></div>
 </div>
 
 <h2>Kenapa situs ini ada</h2>
@@ -732,15 +809,13 @@ sales bisa memberi angka yang berbeda.</p>
 <p>Unitdex mengumpulkan angka yang memang sudah publik, menuliskannya di satu tempat, dan mencantumkan dari mana dan
 kapan angka itu diambil. Developer yang mau bisa mengirim price list terbaru, dan halamannya diberi tanda sudah dicek.</p>
 
-<h2>Kecamatan</h2>
+<h2 id="kecamatan">Kecamatan</h2>
 <ul class="areas">
-  <li class="open"><a class="name" href="sekupang/">Sekupang</a>
-  <div class="small">{total_pages} proyek. {len(projects)} dari register, {sum(len(r) for r in self.city_list.values())} perumahan
-  di daftar Pemko Batam.</div></li>
-  {other_areas}
+  {"".join(area_items)}
 </ul>
-<p class="small">Kami membuka satu kecamatan sampai lengkap sebelum pindah ke berikutnya. Register Sikumbang terutama
-memuat proyek yang menjual rumah subsidi; Batam Kota, Lubuk Baja, Bengkong dan Batu Ampar tidak punya proyek di sana.</p>
+<p class="small">Ini kecamatan yang punya proyek di register Sikumbang. Register itu terutama memuat proyek yang menjual
+rumah subsidi; Batam Kota, Lubuk Baja, Bengkong dan Batu Ampar tidak punya proyek di sana, jadi belum ada halamannya.
+Proyek komersil ditambahkan setelah developernya mengirim price list.</p>
 
 <h2>Cara membaca halaman proyek</h2>
 <ol class="steps">
@@ -764,8 +839,7 @@ memuat proyek yang menjual rumah subsidi; Batam Kota, Lubuk Baja, Bengkong dan B
             self.layout(
                 title="Unitdex: harga asli rumah baru di Batam",
                 description=(
-                    "Indeks proyek rumah baru di Batam per kecamatan: harga per tipe, sisa unit, dan tanggal datanya. "
-                    "Mulai dari Sekupang."
+                    "Indeks proyek rumah baru di Batam per kecamatan: harga per tipe, sisa unit, dan tanggal datanya."
                 ),
                 body=body,
                 depth=0,
@@ -1007,14 +1081,22 @@ dibangun), dalam pembangunan, dan ready stock. Unit berstatus "proses bank" dan 
         """A list of the built pages for the outreach sheet. Stays outside docs/."""
         site_url = self.settings["site_url"]
         rows = []
+        for area in self.areas:
+            self.use_area(area)
+            self._index_rows(rows, site_url)
+        (DATA / "built_projects.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    def _index_rows(self, rows: list[dict], site_url: str) -> None:
+        district_slug = self.area["slug"]
         for project in self.projects:
             rows.append(
                 {
                     "slug": project["slug"],
                     "name": project["name"],
+                    "district": self.area["name"],
                     "developer": project["developer_name"],
                     "village": project["village"],
-                    "url": f"{site_url}sekupang/{project['slug']}/",
+                    "url": f"{site_url}{district_slug}/{project['slug']}/",
                     "unsold_subsidised": project["unsold_subsidised"],
                     "unsold_commercial": project["unsold_commercial"],
                     "last_sale": project["last_sale"],
@@ -1023,14 +1105,15 @@ dibangun), dalam pembangunan, dan ready stock. Unit berstatus "proses bank" dan 
                     "source_kind": "register",
                 }
             )
-        for project in self.developer_pages["projects"]:
+        for project in self.developer_projects:
             rows.append(
                 {
                     "slug": project["slug"],
                     "name": project["name"],
+                    "district": self.area["name"],
                     "developer": project["developer"],
                     "village": project["area_as_written"],
-                    "url": f"{site_url}sekupang/{project['slug']}/",
+                    "url": f"{site_url}{district_slug}/{project['slug']}/",
                     "unsold_subsidised": None,
                     "unsold_commercial": None,
                     "last_sale": None,
@@ -1039,18 +1122,19 @@ dibangun), dalam pembangunan, dan ready stock. Unit berstatus "proses bank" dan 
                     "source_kind": "developer-site",
                 }
             )
-        (DATA / "built_projects.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
 
     def build(self) -> None:
         if OUT.exists():
             shutil.rmtree(OUT)
         OUT.mkdir(parents=True)
         self.build_home()
-        self.build_area()
-        for project in self.projects:
-            self.build_register_project(project)
-        for project in self.developer_pages["projects"]:
-            self.build_developer_project(project)
+        for area in self.areas:
+            self.use_area(area)
+            self.build_area()
+            for project in self.projects:
+                self.build_register_project(project)
+            for project in self.developer_projects:
+                self.build_developer_project(project)
         self.build_developer_offer()
         self.build_method()
         self.build_demo()

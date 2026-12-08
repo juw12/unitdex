@@ -19,5 +19,32 @@
   "source_price_cap": "https://jdih.pkp.go.id/produk-hukum/file/2026kptsmpkp1722_1786327915.pdf",
   "price_cap_rule": "Keputusan Menteri PKP Nomor 1722/KPTS/M/2026",
   "opened_on": "2026-12-08"
- }
+ },
+ "districts": [
+  {
+   "slug": "sekupang",
+   "name": "Sekupang",
+   "code": "217103"
+  },
+  {
+   "slug": "sei-beduk",
+   "name": "Sei Beduk",
+   "code": "217107"
+  },
+  {
+   "slug": "sagulung",
+   "name": "Sagulung",
+   "code": "217111"
+  },
+  {
+   "slug": "nongsa",
+   "name": "Nongsa",
+   "code": "217104"
+  },
+  {
+   "slug": "batu-aji",
+   "name": "Batu Aji",
+   "code": "217112"
+  }
+ ]
 }
