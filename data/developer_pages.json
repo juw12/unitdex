@@ -1,0 +1,127 @@
+{
+ "opened_on": "2026-12-08",
+ "projects": [
+  {
+   "slug": "central-tiban",
+   "name": "Central Tiban",
+   "developer": "Central Group",
+   "area_as_written": "Tiban",
+   "kind_as_written": "Perumahan, hunian dua lantai",
+   "price_from": 957000000,
+   "price_note": "Tertulis \"Starts from Rp 957.000.000\" di situs Central Group.",
+   "house_types": [
+    {
+     "name": "Type 62",
+     "size_as_written": "6 m x 12 m"
+    },
+    {
+     "name": "Type 72",
+     "size_as_written": "6 m x 14 m"
+    },
+    {
+     "name": "Type 88",
+     "size_as_written": "6 m x 15 m"
+    }
+   ],
+   "facilities": [
+    "Keamanan 24/7",
+    "Lintasan joging",
+    "Taman",
+    "Area fitness",
+    "Taman bermain",
+    "Gerbang utama"
+   ],
+   "office": {
+    "name": "Central Group Head Office",
+    "address": "Jl. Central Raya No. 1, Sukajadi, Batam Kota",
+    "phone": "+62 811 703 8868",
+    "phone_note": "Tertulis sebagai nomor WhatsApp Central Group, bukan khusus proyek ini."
+   },
+   "sources": [
+    "https://www.centralgroup.id/id/development/central-tiban/4",
+    "https://www.centraltiban.id/"
+   ],
+   "not_shown": [
+    "Harga per tipe",
+    "Sisa unit",
+    "Luas bangunan per tipe"
+   ]
+  },
+  {
+   "slug": "serenity-central-city",
+   "name": "Serenity Central City",
+   "developer": "Central Group",
+   "area_as_written": "Sekupang",
+   "kind_as_written": "Vila. Tiga proyek di dalam kawasan: Beachside, Valleyside, Hillside",
+   "price_from": 1000000000,
+   "price_note": "Tertulis \"Starts from Rp 1.000.000.000\" di situs Central Group.",
+   "house_types": [],
+   "facilities": [
+    "Keamanan 24/7",
+    "Taman hijau",
+    "Gerbang utama",
+    "Area olahraga dan relaksasi",
+    "Kolam renang infinity 184 m",
+    "Taman bermain"
+   ],
+   "office": {
+    "name": "Central Group Head Office",
+    "address": "Jl. Central Raya No. 1, Sukajadi, Batam Kota",
+    "phone": "+62 811 703 8868",
+    "phone_note": "Tertulis sebagai nomor WhatsApp Central Group, bukan khusus proyek ini."
+   },
+   "sources": [
+    "https://www.centralgroup.id/id/development/serenity-central-city/1"
+   ],
+   "not_shown": [
+    "Tipe dan luas unit",
+    "Harga per tipe",
+    "Sisa unit"
+   ]
+  },
+  {
+   "slug": "the-emirates",
+   "name": "The Emirates",
+   "developer": "Astaka Land (PT Golden Gate Nusa Persada)",
+   "area_as_written": "Tiban",
+   "kind_as_written": "Perumahan",
+   "price_from": null,
+   "price_note": "Halaman proyek di situs developer tidak menampilkan harga.",
+   "house_types": [
+    {
+     "name": "Type 87,5 / 72",
+     "size_as_written": "3 kamar tidur, 2 kamar mandi"
+    },
+    {
+     "name": "Type 108 / 98",
+     "size_as_written": "4 kamar tidur, 3 kamar mandi"
+    },
+    {
+     "name": "Type 153 / 135",
+     "size_as_written": "4 kamar tidur, 3 kamar mandi, 2 ruang keluarga"
+    }
+   ],
+   "facilities": [
+    "Lapangan basket",
+    "Taman bermain anak",
+    "Satpam dan auto-gate",
+    "Masjid",
+    "Ruko di jalan utama"
+   ],
+   "office": {
+    "name": "Astaka Land",
+    "address": "Ruko Grand Orchid Business Centre Blok A4 No. 5-6, Taman Baloi, Batam Centre",
+    "phone": "0812 6863 6550",
+    "phone_note": "Tertulis sebagai HP/WA di situs Astaka Land. Telepon kantor: (0778) 480 7700."
+   },
+   "sources": [
+    "https://astakaland.id/projects/emirates/"
+   ],
+   "not_shown": [
+    "Harga",
+    "Sisa unit",
+    "Apakah masih ada unit baru (berita terakhir di situs bertahun 2024)"
+   ]
+  }
+ ]
+}

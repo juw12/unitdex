@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+_phone_preview.html
+data/built_projects.json

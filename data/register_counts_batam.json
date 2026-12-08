@@ -1,0 +1,24 @@
+{
+ "source": "Sikumbang, BP Tapera (https://sikumbang.tapera.go.id/), list for Kota Batam",
+ "pulled_at": "2026-12-08",
+ "total_projects": 95,
+ "by_district": {
+  "Sekupang": 28,
+  "Sei Beduk": 22,
+  "Sagulung": 17,
+  "Nongsa": 17,
+  "Batu Aji": 11
+ },
+ "city_list_total_estates": 799,
+ "city_list_by_district": {
+  "Batam Kota": 206,
+  "Sekupang": 168,
+  "Sagulung": 118,
+  "Batu Aji": 86,
+  "Sungai Beduk": 58,
+  "Nongsa": 54,
+  "Lubuk Baja": 53,
+  "Bengkong": 29,
+  "Batu Ampar": 27
+ }
+}

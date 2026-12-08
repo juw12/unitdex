@@ -1,0 +1,23 @@
+{
+ "name": "Unitdex",
+ "tagline_en": "Real prices for new homes in Batam.",
+ "tagline_id": "Harga asli rumah baru di Batam.",
+ "indexable": false,
+ "contact_whatsapp": "",
+ "site_url": "https://juw12.github.io/unitdex/",
+ "setup_fee": 750000,
+ "monthly_fee": 150000,
+ "free_first": 3,
+ "flpp": {
+  "rate_percent": 5,
+  "min_down_payment_percent": 1,
+  "max_years": 40,
+  "income_cap_single": 9000000,
+  "income_cap_married": 11000000,
+  "price_cap": 173000000,
+  "source_rules": "https://www.tapera.go.id/kpr-flpp/",
+  "source_price_cap": "https://jdih.pkp.go.id/produk-hukum/file/2026kptsmpkp1722_1786327915.pdf",
+  "price_cap_rule": "Keputusan Menteri PKP Nomor 1722/KPTS/M/2026",
+  "opened_on": "2026-12-08"
+ }
+}
