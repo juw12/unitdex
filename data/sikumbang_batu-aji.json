@@ -1,7 +1,7 @@
 {
  "source": "Sikumbang, BP Tapera (https://sikumbang.tapera.go.id/)",
  "district_code": "217112",
- "pulled_at": "2026-12-08T19:53+07:00",
+ "pulled_at": "2026-12-10T20:55+07:00",
  "projects": [
   {
    "id": "BTM1210012020T002",
@@ -875,7 +875,7 @@
    "association": "REI",
    "latitude": "1.0509327777777777",
    "longitude": "103.95840777777778",
-   "listed_subsidised_left": 90,
+   "listed_subsidised_left": 88,
    "listed_commercial_left": 0,
    "house_types": [
     {
@@ -910,8 +910,8 @@
     "units_on_siteplan": 272,
     "status_counts": {
      "dibooking": 20,
-     "ready": 3,
-     "subsidi": 90,
+     "ready": 5,
+     "subsidi": 88,
      "terjual": 159
     },
     "last_sale_date": "2026-12-08",

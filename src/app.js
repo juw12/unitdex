@@ -1,5 +1,6 @@
-// Unitdex: two small helpers. Every page works without this file; it only adds the
-// filter buttons on an area page and the instalment calculator on a project page.
+// Unitdex: three small helpers. Every page works without this file; it only adds the
+// filter buttons on an area page, the instalment calculator on a project page, and
+// per-salesperson WhatsApp links on a checked project page.
 
 (function () {
   "use strict";
@@ -57,5 +58,30 @@
     };
     calculator.addEventListener("input", update);
     update();
+  }
+
+  // Checked project page: a link that ends in ?s=<code> points every WhatsApp button at that
+  // salesperson. Without the code, or with an unknown one, the buttons keep the marketing number.
+  var salesHolder = document.querySelector("[data-sales]");
+  if (salesHolder) {
+    var people = {};
+    try {
+      people = JSON.parse(salesHolder.getAttribute("data-sales")) || {};
+    } catch (error) {
+      people = {};
+    }
+    var code = (new URLSearchParams(window.location.search).get("s") || "").toLowerCase();
+    var person = Object.prototype.hasOwnProperty.call(people, code) ? people[code] : null;
+    if (person && /^[0-9]+$/.test(person.wa)) {
+      document.querySelectorAll("a[data-wa]").forEach(function (link) {
+        var message = new URL(link.href).searchParams.get("text") || "";
+        link.href = "https://wa.me/" + person.wa + "?text=" + encodeURIComponent(message + " (lewat " + person.name + ")");
+      });
+      var salesNote = salesHolder.querySelector("[data-sales-note]");
+      if (salesNote) {
+        salesNote.textContent = "Tombol WhatsApp di halaman ini terhubung ke " + person.name + ".";
+        salesNote.hidden = false;
+      }
+    }
   }
 })();

@@ -1,0 +1,84 @@
+# Pulls fresh numbers from the public register once a week, rebuilds the site, and publishes
+# only when every check passes. A failed run publishes nothing; GitHub mails the repo owner.
+#
+# Run it by hand (Actions > Refresh and publish > Run workflow) to go public: type your WhatsApp
+# number, and the same run puts the claim buttons on every page and opens the site to search engines.
+name: Refresh and publish
+
+on:
+  schedule:
+    - cron: "17 22 * * 0" # Monday 05:17 in Batam (UTC+7)
+  workflow_dispatch:
+    inputs:
+      contact_whatsapp:
+        description: "Go public: your WhatsApp number, e.g. 081234567890. Empty = leave as it is."
+        required: false
+        default: ""
+      indexable:
+        description: "With a number: let search engines list the site?"
+        type: choice
+        options: ["yes", "no"]
+        default: "yes"
+      pull:
+        description: "Pull fresh numbers from the register in this run?"
+        type: choice
+        options: ["yes", "no"]
+        default: "yes"
+
+permissions:
+  contents: write
+  pages: write # only to ask for a Pages build after the push
+
+concurrency:
+  group: refresh-and-publish
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set the contact number
+        if: github.event_name == 'workflow_dispatch' && inputs.contact_whatsapp != ''
+        env:
+          CONTACT_WHATSAPP: ${{ inputs.contact_whatsapp }}
+          INDEXABLE: ${{ inputs.indexable }}
+        run: python tools/set_public.py --whatsapp "$CONTACT_WHATSAPP" --indexable "$INDEXABLE"
+
+      - name: Pull the register
+        if: github.event_name == 'schedule' || inputs.pull == 'yes'
+        run: python tools/refresh_all.py
+
+      - name: Build
+        run: python build.py
+
+      - name: Check before publishing
+        run: |
+          python tools/check_site.py --against HEAD --max-age 14
+          python tools/test_paid_path.py
+
+      - name: Publish
+        id: publish
+        run: |
+          git config user.name "unitdex-refresh"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git commit -m "Refresh register data, $(date -u +%F)"
+          git push
+          echo "pushed=yes" >> "$GITHUB_OUTPUT"
+
+      # A push made by the workflow's own token may not start the Pages build, so ask for one.
+      - name: Ask GitHub Pages to rebuild
+        if: steps.publish.outputs.pushed == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

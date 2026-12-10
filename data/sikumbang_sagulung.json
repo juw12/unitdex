@@ -1,7 +1,7 @@
 {
  "source": "Sikumbang, BP Tapera (https://sikumbang.tapera.go.id/)",
  "district_code": "217111",
- "pulled_at": "2026-12-08T19:51+07:00",
+ "pulled_at": "2026-12-10T20:49+07:00",
  "projects": [
   {
    "id": "BTM1110062022T001",
@@ -704,7 +704,7 @@
    "association": "REI",
    "latitude": "1.0255447222222223",
    "longitude": "103.99653083333334",
-   "listed_subsidised_left": 4,
+   "listed_subsidised_left": 7,
    "listed_commercial_left": 4,
    "house_types": [
     {
@@ -796,11 +796,11 @@
    ],
    "source_url": "https://sikumbang.tapera.go.id/lokasi-perumahan/BTM1110012023T002",
    "units": {
-    "units_on_siteplan": 156,
+    "units_on_siteplan": 159,
     "status_counts": {
      "dibooking": 5,
      "komersil": 4,
-     "subsidi": 4,
+     "subsidi": 7,
      "terjual": 143
     },
     "last_sale_date": "2026-12-07",
@@ -1635,9 +1635,9 @@
    "units": {
     "units_on_siteplan": 433,
     "status_counts": {
-     "dibooking": 45,
+     "dibooking": 46,
      "komersil": 133,
-     "ready": 101,
+     "ready": 100,
      "subsidi": 26,
      "terjual": 128
     },
@@ -1706,9 +1706,9 @@
    "units": {
     "units_on_siteplan": 212,
     "status_counts": {
-     "dibooking": 4,
+     "dibooking": 6,
      "komersil": 4,
-     "ready": 21,
+     "ready": 19,
      "subsidi": 1,
      "terjual": 182
     },
@@ -1777,15 +1777,15 @@
    "units": {
     "units_on_siteplan": 366,
     "status_counts": {
-     "dibooking": 37,
+     "dibooking": 39,
      "komersil": 97,
-     "ready": 64,
+     "ready": 61,
      "subsidi": 162,
-     "terjual": 6
+     "terjual": 7
     },
-    "last_sale_date": "2026-12-03",
+    "last_sale_date": "2026-12-09",
     "sales_by_year": {
-     "2026": 6
+     "2026": 7
     }
    }
   }

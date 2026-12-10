@@ -1,7 +1,7 @@
 {
  "source": "Sikumbang, BP Tapera (https://sikumbang.tapera.go.id/)",
  "district_code": "217104",
- "pulled_at": "2026-12-08T19:53+07:00",
+ "pulled_at": "2026-12-10T20:52+07:00",
  "projects": [
   {
    "id": "BTM0410022023T001",
@@ -588,7 +588,7 @@
    "association": "REI",
    "latitude": "1.1588344997222222",
    "longitude": "104.12160759999999",
-   "listed_subsidised_left": 171,
+   "listed_subsidised_left": 170,
    "listed_commercial_left": 0,
    "house_types": [
     {
@@ -667,8 +667,8 @@
    "units": {
     "units_on_siteplan": 282,
     "status_counts": {
-     "dibooking": 6,
-     "subsidi": 171,
+     "dibooking": 7,
+     "subsidi": 170,
      "terjual": 105
     },
     "last_sale_date": "2026-12-07",
@@ -811,16 +811,16 @@
    "units": {
     "units_on_siteplan": 30,
     "status_counts": {
-     "dibooking": 2,
+     "dibooking": 1,
      "komersil": 7,
      "komersil-terjual": 1,
      "subsidi": 4,
-     "terjual": 16
+     "terjual": 17
     },
-    "last_sale_date": "2026-06-29",
+    "last_sale_date": "2026-12-10",
     "sales_by_year": {
      "2025": 13,
-     "2026": 3
+     "2026": 4
     }
    }
   },
@@ -945,7 +945,7 @@
    "association": "REI",
    "latitude": "1.1590049999999998",
    "longitude": "104.11834277777777",
-   "listed_subsidised_left": 21,
+   "listed_subsidised_left": 20,
    "listed_commercial_left": 63,
    "house_types": [
     {
@@ -979,10 +979,10 @@
    "units": {
     "units_on_siteplan": 204,
     "status_counts": {
-     "dibooking": 5,
+     "dibooking": 8,
      "komersil": 63,
-     "ready": 6,
-     "subsidi": 21,
+     "ready": 4,
+     "subsidi": 20,
      "terjual": 109
     },
     "last_sale_date": "2026-12-07",

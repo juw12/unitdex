@@ -1,0 +1,65 @@
+{
+ "district": "contoh",
+ "slug": "contoh",
+ "price_list_on": "2026-12-01",
+ "units_updated_on": "2026-12-06",
+ "uwt_ends": 2054,
+ "handover": "Jun 2027",
+ "promo": "",
+ "sold_out": false,
+ "marketing_whatsapp": "",
+ "sales": [],
+ "types": [
+  {
+   "name": "Tipe 30/60",
+   "kind": "Subsidi",
+   "rooms": "2 KT, 1 KM",
+   "price": 173000000,
+   "units_left": 14,
+   "blocks": "Blok A"
+  },
+  {
+   "name": "Tipe 36/72",
+   "kind": "Komersil",
+   "rooms": "2 KT, 1 KM",
+   "price": 245000000,
+   "units_left": 9,
+   "blocks": "Blok B"
+  },
+  {
+   "name": "Tipe 45/84",
+   "kind": "Komersil",
+   "rooms": "3 KT, 1 KM",
+   "price": 318000000,
+   "units_left": 4,
+   "blocks": "Blok C"
+  }
+ ],
+ "costs": [
+  {
+   "label": "Booking fee",
+   "amount": 2000000,
+   "note": "dipotong dari uang muka"
+  },
+  {
+   "label": "Uang muka tipe 30/60 (1%)",
+   "amount": 1730000,
+   "note": "bisa dicicil 3 kali"
+  },
+  {
+   "label": "AJB dan balik nama",
+   "amount": 0,
+   "note": "ditanggung developer"
+  },
+  {
+   "label": "BPHTB",
+   "amount": 0,
+   "note": "ditanggung developer untuk tipe subsidi"
+  },
+  {
+   "label": "Biaya bank dan asuransi",
+   "amount": 4500000,
+   "note": "perkiraan, dibayar saat akad"
+  }
+ ]
+}
