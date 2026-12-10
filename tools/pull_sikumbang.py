@@ -38,17 +38,28 @@ WIB = timezone(timedelta(hours=7))
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
 
+class NotData(Exception):
+    """The register answered, but not with JSON."""
+
+
 def get_json(path: str):
     request = urllib.request.Request(BASE + path, headers=HEADERS)
     for wait in (*RETRY_WAITS_SECONDS, None):
         try:
             with urllib.request.urlopen(request, timeout=40) as response:
-                return json.loads(response.read().decode("utf-8"))
+                body = response.read().decode("utf-8", errors="replace")
+                try:
+                    return json.loads(body)
+                except json.JSONDecodeError:
+                    # Seen from GitHub's servers on 10 Dec 2026: a web page comes back instead of data.
+                    kind = response.headers.get("Content-Type", "no content type")
+                    start = " ".join(body[:80].split())
+                    raise NotData(f"HTTP {response.status}, {kind}, starts with {start!r}") from None
         except urllib.error.HTTPError as error:
             # "Not found" and "forbidden" will not get better by asking again.
             if wait is None or (error.code < 500 and error.code != 429):
                 raise
-        except (urllib.error.URLError, http.client.HTTPException, OSError, json.JSONDecodeError):
+        except (urllib.error.URLError, http.client.HTTPException, OSError, NotData):
             if wait is None:
                 raise
         time.sleep(wait)
