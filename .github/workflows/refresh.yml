@@ -5,13 +5,14 @@
 # 2. Weekly alarm: every Wednesday it rebuilds and checks the site. If the register numbers are more
 #    than 9 days old, the run fails and GitHub mails the repo owner.
 #
-# The register does not answer GitHub's servers with data (seen 10 Dec 2026), so the weekly pull
-# itself runs on a computer: tools/refresh_and_publish.py. A failed run here publishes nothing.
+# The register's firewall answers GitHub's servers with "Request Rejected" (two runs, 10 Dec 2026),
+# so the weekly pull itself is run on a computer: tools/refresh_and_publish.py.
+# A failed run here publishes nothing.
 name: Refresh and publish
 
 on:
   schedule:
-    - cron: "17 22 * * 2" # Wednesday 05:17 in Batam (UTC+7), two days after the computer's Monday pull
+    - cron: "17 22 * * 2" # Wednesday 05:17 in Batam (UTC+7)
   workflow_dispatch:
     inputs:
       contact_whatsapp:
@@ -24,7 +25,7 @@ on:
         options: ["yes", "no"]
         default: "yes"
       pull:
-        description: "Try to pull from the register here? It has refused GitHub's servers so far."
+        description: "Try to pull from the register here? Its firewall has rejected GitHub's servers so far."
         type: choice
         options: ["no", "yes"]
         default: "no"
