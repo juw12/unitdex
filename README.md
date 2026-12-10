@@ -24,8 +24,8 @@ Only counts per status and dates are kept. No per-unit rows and no buyer data ar
 
 ## Refresh
 
-The register does not answer GitHub's servers with data (seen 10 Dec 2026), so the weekly pull runs
-on a computer with a normal Indonesian connection:
+The register's firewall answers GitHub's servers with a "Request Rejected" page instead of data
+(two runs on 10 Dec 2026), so the weekly pull runs on a computer with a normal Indonesian connection:
 
 ```
 python tools/refresh_and_publish.py
@@ -35,12 +35,12 @@ It pulls all five districts (31 minutes on 10 Dec 2026), rebuilds the site, runs
 commits and pushes only if they pass. A district whose pull fails keeps its last snapshot and its
 older date.
 
-On the owner's Windows PC a scheduled task ("Unitdex weekly refresh", Mondays) clones this repo into
-the temp folder, runs that command, and writes `unitdex-refresh.log` next to it, so nothing has to
-stay on the disk between runs.
+Nothing runs that command on its own yet: someone runs it once a week, or schedules it on a
+computer they own. `--no-pull` and `--no-push` do the same with one part left out.
 
 Every Wednesday the workflow `Refresh and publish` rebuilds and checks the site on GitHub. If the
-numbers are more than 9 days old by then, that run fails and GitHub mails the repo owner.
+numbers are more than 9 days old by then, that run fails and GitHub mails the repo owner, so a
+missed week is noticed within two days.
 
 Step by step:
 

@@ -4,8 +4,8 @@
     python tools/refresh_and_publish.py --no-pull    # the same without asking the register
     python tools/refresh_and_publish.py --no-push    # stop before the commit
 
-The register does not answer GitHub's servers with data (seen 10 Dec 2026), so the pull runs on a
-computer with a normal Indonesian connection. See "Refresh" in the README for the scheduled task.
+The register's firewall rejects GitHub's servers (seen 10 Dec 2026), so the pull runs on a computer
+with a normal Indonesian connection. Nothing schedules it: see "Refresh" in the README.
 A failed check publishes nothing and leaves the exit code 1.
 """
 
