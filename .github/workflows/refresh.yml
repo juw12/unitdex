@@ -1,13 +1,17 @@
-# Pulls fresh numbers from the public register once a week, rebuilds the site, and publishes
-# only when every check passes. A failed run publishes nothing; GitHub mails the repo owner.
+# Two jobs in one:
 #
-# Run it by hand (Actions > Refresh and publish > Run workflow) to go public: type your WhatsApp
-# number, and the same run puts the claim buttons on every page and opens the site to search engines.
+# 1. Go public from a phone: Actions > Refresh and publish > Run workflow, type your WhatsApp number.
+#    The same run puts the claim buttons on every page and opens the site to search engines.
+# 2. Weekly alarm: every Wednesday it rebuilds and checks the site. If the register numbers are more
+#    than 9 days old, the run fails and GitHub mails the repo owner.
+#
+# The register does not answer GitHub's servers with data (seen 10 Dec 2026), so the weekly pull
+# itself runs on a computer: tools/refresh_and_publish.py. A failed run here publishes nothing.
 name: Refresh and publish
 
 on:
   schedule:
-    - cron: "17 22 * * 0" # Monday 05:17 in Batam (UTC+7)
+    - cron: "17 22 * * 2" # Wednesday 05:17 in Batam (UTC+7), two days after the computer's Monday pull
   workflow_dispatch:
     inputs:
       contact_whatsapp:
@@ -20,10 +24,10 @@ on:
         options: ["yes", "no"]
         default: "yes"
       pull:
-        description: "Pull fresh numbers from the register in this run?"
+        description: "Try to pull from the register here? It has refused GitHub's servers so far."
         type: choice
-        options: ["yes", "no"]
-        default: "yes"
+        options: ["no", "yes"]
+        default: "no"
 
 permissions:
   contents: write
@@ -51,15 +55,18 @@ jobs:
         run: python tools/set_public.py --whatsapp "$CONTACT_WHATSAPP" --indexable "$INDEXABLE"
 
       - name: Pull the register
-        if: github.event_name == 'schedule' || inputs.pull == 'yes'
+        if: github.event_name == 'workflow_dispatch' && inputs.pull == 'yes'
         run: python tools/refresh_all.py
 
       - name: Build
         run: python build.py
 
       - name: Check before publishing
+        env:
+          # The weekly alarm is stricter than a run by hand, so going public is not held up by a late pull.
+          MAX_AGE_DAYS: ${{ github.event_name == 'schedule' && '9' || '14' }}
         run: |
-          python tools/check_site.py --against HEAD --max-age 14
+          python tools/check_site.py --against HEAD --max-age "$MAX_AGE_DAYS"
           python tools/test_paid_path.py
 
       - name: Publish

@@ -24,14 +24,28 @@ Only counts per status and dates are kept. No per-unit rows and no buyer data ar
 
 ## Refresh
 
-Every Monday at 05:17 Batam time, the workflow `Refresh and publish` pulls all five districts from the
-register, rebuilds the site, runs the checks, and publishes only if they pass. A district whose pull
-fails keeps its last snapshot and its older date; a snapshot older than 14 days stops the publish.
-
-By hand:
+The register does not answer GitHub's servers with data (seen 10 Dec 2026), so the weekly pull runs
+on a computer with a normal Indonesian connection:
 
 ```
-python tools/refresh_all.py        # every district in data/site.json; took 31 minutes for all five on 10 Dec 2026
+python tools/refresh_and_publish.py
+```
+
+It pulls all five districts (31 minutes on 10 Dec 2026), rebuilds the site, runs the checks, and
+commits and pushes only if they pass. A district whose pull fails keeps its last snapshot and its
+older date.
+
+On the owner's Windows PC a scheduled task ("Unitdex weekly refresh", Mondays) clones this repo into
+the temp folder, runs that command, and writes `unitdex-refresh.log` next to it, so nothing has to
+stay on the disk between runs.
+
+Every Wednesday the workflow `Refresh and publish` rebuilds and checks the site on GitHub. If the
+numbers are more than 9 days old by then, that run fails and GitHub mails the repo owner.
+
+Step by step:
+
+```
+python tools/refresh_all.py        # every district in data/site.json
 python build.py                    # writes docs/
 python tools/check_site.py --against HEAD --max-age 14
 python tools/test_paid_path.py
