@@ -3,9 +3,13 @@
     python build.py
 
 Reads data/*.json and data/*.csv, writes plain HTML. No dependencies outside the standard library.
-Two switches live in data/site.json:
+Two switches live in data/site.json (set both with tools/set_public.py):
   "indexable": false         -> every page asks search engines not to list it
   "contact_whatsapp": ""     -> the number shown to developers; empty means no number is shown
+
+Two optional files hold what developers tell us:
+  data/checked_pages.json    -> price lists a developer sent and approved (the paid product)
+  data/corrections.json      -> pages or contacts a developer asked to remove, and notes to show
 """
 
 from __future__ import annotations
@@ -17,6 +21,7 @@ import re
 import shutil
 from datetime import date
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
@@ -141,7 +146,36 @@ def load_json(name: str):
     return json.loads((DATA / name).read_text(encoding="utf-8"))
 
 
-def load_register_projects(snapshot: dict, today: date) -> list[dict]:
+def load_optional_json(name: str, default):
+    path = DATA / name
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+
+
+def load_checked_pages() -> dict[tuple[str, str], dict]:
+    """Price lists that a developer sent and approved, by (district slug, project slug)."""
+    pages = {}
+    for page in load_optional_json("checked_pages.json", {}).get("pages", []):
+        check_checked_page(page, "data/checked_pages.json")
+        pages[(page["district"], page["slug"])] = page
+    return pages
+
+
+def check_checked_page(page: dict, where: str) -> None:
+    """Stop the build with a plain message when a checked page misses something it cannot do without."""
+    missing = [key for key in ("district", "slug", "price_list_on", "units_updated_on", "types") if not page.get(key)]
+    for house_type in page.get("types") or []:
+        missing += [f"types.{key}" for key in ("name", "kind", "price", "units_left") if house_type.get(key) is None]
+    for person in page.get("sales") or []:
+        missing += [f"sales.{key}" for key in ("code", "name", "whatsapp") if not person.get(key)]
+    if missing:
+        raise SystemExit(f"{where}, {page.get('district')}/{page.get('slug')}: missing {', '.join(missing)}")
+
+
+def load_register_projects(snapshot: dict, today: date, corrections: dict | None = None) -> list[dict]:
+    corrections = corrections or {}
+    hidden_projects = set(corrections.get("hide_projects", []))
+    hidden_contacts = set(corrections.get("hide_office_contacts", []))
+    notes = corrections.get("notes", {})
     projects = []
     used_slugs: set[str] = set()
     for row in snapshot["projects"]:
@@ -150,6 +184,10 @@ def load_register_projects(snapshot: dict, today: date) -> list[dict]:
         if slug in used_slugs:
             slug = f"{slug}-{slugify(tidy_developer(row['developer']).replace('PT ', ''))}"
         used_slugs.add(slug)
+        if row["id"] in hidden_projects:
+            continue  # the developer asked for the page to be removed; the slug stays taken so other addresses do not move
+        if row["id"] in hidden_contacts:
+            row = {**row, "offices": []}
 
         counts = row["units"]["status_counts"]
         subsidised_prices = [t["price"] for t in row["house_types"] if t["kind"] == "subsidi" and t["price"]]
@@ -172,6 +210,7 @@ def load_register_projects(snapshot: dict, today: date) -> list[dict]:
                 "last_sale": last_sale,
                 "days_since_sale": days_since_sale,
                 "sales_this_year": row["units"]["sales_by_year"].get(str(today.year), 0),
+                "developer_note": notes.get(row["id"]),
             }
         )
     # Most recent recorded sale first: the projects that are selling now lead the page.
@@ -199,6 +238,9 @@ class Site:
         self.settings = load_json("site.json")
         self.developer_pages = load_json("developer_pages.json")
         self.counts = load_json("register_counts_batam.json")
+        self.corrections = load_optional_json("corrections.json", {})
+        self.checked = load_checked_pages()
+        self.checked_built: set[tuple[str, str]] = set()
         self.written: list[str] = []
 
         # One area per district that has a saved register snapshot (data/sikumbang_<slug>.json).
@@ -215,7 +257,7 @@ class Site:
                     "name": district["name"],
                     "snapshot": snapshot,
                     "pulled": pulled,
-                    "projects": load_register_projects(snapshot, date.fromisoformat(pulled)),
+                    "projects": load_register_projects(snapshot, date.fromisoformat(pulled), self.corrections),
                     "developer_projects": [
                         project
                         for project in self.developer_pages["projects"]
@@ -251,6 +293,11 @@ class Site:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{esc(name)}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(description)}">
+<meta property="og:image" content="{esc(self.settings["site_url"])}assets/og.png">
 {robots}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONT_LINK}">
@@ -288,35 +335,185 @@ class Site:
 """
 
     def write(self, relative_path: str, content: str) -> None:
+        # The page's own address: for link previews always, as the canonical address only when the page may be listed.
+        page_url = self.settings["site_url"] + relative_path.removesuffix("index.html")
+        head = f'<meta property="og:url" content="{esc(page_url)}">\n'
+        if self.settings["indexable"] and 'name="robots"' not in content:
+            head += f'<link rel="canonical" href="{esc(page_url)}">\n'
+        content = content.replace("</head>", head + "</head>", 1)
         target = OUT / relative_path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(content, encoding="utf-8", newline="\n")
         self.written.append(relative_path)
 
-    def contact_line(self) -> str:
+    def whatsapp_link(self, message: str) -> str:
+        """Opens a WhatsApp chat with Unitdex, message already typed. Empty while no contact number is set."""
         number = self.settings["contact_whatsapp"].strip()
         if not number:
+            return ""
+        return f"https://wa.me/{phone_digits(number).lstrip('+')}?text={quote(message)}"
+
+    def contact_line(self) -> str:
+        link = self.whatsapp_link(
+            "Halo Unitdex, saya dari developer / marketing proyek di Batam. Saya mau kirim price list untuk halaman proyek kami: "
+        )
+        if not link:
             return "<p>Balas pesan WhatsApp yang Anda terima dari kami, dan lampirkan price list terbaru.</p>"
-        digits = phone_digits(number).lstrip("+")
         return (
-            f'<p><a class="button" href="https://wa.me/{esc(digits)}">WhatsApp {esc(self.settings["name"])}: '
-            f"{esc(number)}</a></p>"
+            f'<p><a class="button" href="{esc(link)}" rel="nofollow noopener">Kirim price list lewat WhatsApp</a></p>\n'
+            f'<p class="small">WhatsApp {esc(self.settings["name"])}: {esc(self.settings["contact_whatsapp"].strip())}. '
+            "Koreksi dan permintaan hapus data lewat nomor yang sama, gratis.</p>"
         )
 
     # -- shared blocks
 
-    def claim_block(self, root: str, project_name: str) -> str:
+    def claim_block(self, root: str, project_name: str, page_path: str) -> str:
         setup = rupiah(self.settings["setup_fee"])
         monthly = rupiah(self.settings["monthly_fee"])
+        link = self.whatsapp_link(
+            f"Halo Unitdex, saya dari marketing {project_name}. Saya mau klaim halaman ini dan kirim price list terbaru: "
+            f"{self.settings['site_url']}{page_path}"
+        )
+        if link:
+            buttons = (
+                f'<a class="button" href="{esc(link)}" rel="nofollow noopener">Klaim lewat WhatsApp</a>\n'
+                f'  <a class="button ghost" href="{root}developer/">Biaya dan caranya</a>'
+            )
+        else:
+            buttons = f'<a class="button" href="{root}developer/">Klaim halaman ini</a>'
         return f"""<section class="claim">
   <h3>Anda developer atau marketing {esc(project_name)}?</h3>
   <p>Halaman ini dibuat dari data publik dan belum Anda cek. Kirim price list terbaru, kami ubah menjadi halaman
   yang sudah dicek: harga per tipe, sisa unit, rincian biaya, tabel cicilan, dan tombol WhatsApp langsung ke
   marketing Anda. {self.settings["free_first"]} developer pertama gratis. Setelah itu {setup} sekali dan
   {monthly} per bulan. Koreksi dan penghapusan data selalu gratis.</p>
-  <a class="button" href="{root}developer/">Klaim halaman ini</a>
+  {buttons}
   <a class="button ghost" href="{root}contoh/">Lihat contoh halaman yang sudah dicek</a>
 </section>"""
+
+    def checked_blocks(self, page: dict, project_name: str, root: str, page_path: str, demo: bool = False) -> str:
+        """What the developer sent and approved: price list, units left, costs, and the WhatsApp buttons.
+
+        The example page (contoh/) is drawn by this same function, so it always shows what a developer really gets.
+        """
+        mark = ' <span class="small">(contoh)</span>' if demo else ""
+        figure_note = "contoh" if demo else "menurut developer"
+        types = page["types"]
+        number = phone_digits(page.get("marketing_whatsapp") or "").lstrip("+")
+
+        def ask(message: str, label: str, css_class: str) -> str:
+            href = f"https://wa.me/{number}?text={quote(message)}"
+            return f'<a class="{css_class}" data-wa href="{esc(href)}" rel="nofollow noopener">{esc(label)}</a>'
+
+        with_blocks = any(house_type.get("blocks") for house_type in types)
+        rows = []
+        for house_type in types:
+            cells = (
+                f"<td>{esc(house_type['name'])}</td><td>{esc(house_type['kind'])}</td><td>{esc(house_type.get('rooms', ''))}</td>"
+                f'<td class="num">{rupiah(house_type["price"])}</td><td class="num">{whole(house_type["units_left"])}</td>'
+            )
+            if with_blocks:
+                cells += f"<td>{esc(house_type.get('blocks', ''))}</td>"
+            if number:
+                message = (
+                    f"Halo, saya lihat {house_type['name']} {project_name} di Unitdex, harga {rupiah(house_type['price'])}. "
+                    "Apakah masih ada unit?"
+                )
+                cells += f"<td>{ask(message, 'Tanya', 'ask')}</td>"
+            rows.append(f"<tr>{cells}</tr>")
+        head = '<th>Tipe</th><th>Jenis</th><th>Kamar</th><th class="num">Harga</th><th class="num">Sisa unit</th>'
+        head += "<th>Blok</th>" if with_blocks else ""
+        head += "<th>WhatsApp</th>" if number else ""
+
+        if page.get("sold_out"):
+            status = (
+                "<strong>Sudah dicek developer: habis terjual.</strong> Menurut developer semua unit sudah terjual. "
+                f"Kabar terakhir {date_id(page['units_updated_on'])}."
+            )
+        else:
+            status = (
+                "<strong>Sudah dicek developer.</strong> Price list dikirim marketing proyek pada "
+                f"{date_id(page['price_list_on'])}. Sisa unit diperbarui {date_id(page['units_updated_on'])}."
+            )
+        if demo:
+            status += ' <span class="small">(contoh tulisan)</span>'
+
+        figures = [
+            ("Harga mulai", rupiah(min(house_type["price"] for house_type in types))),
+            ("Sisa unit", whole(sum(house_type["units_left"] for house_type in types))),
+        ]
+        if page.get("uwt_ends"):
+            figures.append(("UWT berakhir", esc(page["uwt_ends"])))
+        if page.get("handover"):
+            figures.append(("Serah terima", esc(page["handover"])))
+        figures_html = "".join(
+            f'<div class="figure"><div class="label">{label}</div><div class="value">{value}</div>'
+            f'<div class="note">{figure_note}</div></div>'
+            for label, value in figures
+        )
+
+        costs_html = ""
+        if page.get("costs"):
+            cost_rows = "".join(
+                f"<tr><td>{esc(cost['label'])}</td><td class=\"num\">{rupiah(cost['amount'])}</td><td>{esc(cost.get('note', ''))}</td></tr>"
+                for cost in page["costs"]
+            )
+            costs_html = f"""<h2>Rincian biaya{mark}</h2>
+<div class="table-scroll"><table>
+<thead><tr><th>Biaya</th><th class="num">Jumlah</th><th>Keterangan</th></tr></thead>
+<tbody>{cost_rows}</tbody>
+</table></div>"""
+        promo_html = f"<p><strong>Promo:</strong> {esc(page['promo'])}</p>" if page.get("promo") else ""
+
+        if demo:
+            ask_html = """<h2>Tanya marketing</h2>
+<p>Di halaman asli, tombol ini membuka WhatsApp marketing proyek dengan pesan yang sudah terisi:</p>
+<p class="mono">"Halo, saya lihat Tipe 30/60 di Unitdex, harga Rp173.000.000. Apakah masih ada unit?"</p>
+<p><span class="button" aria-disabled="true">WhatsApp marketing (contoh, tidak aktif)</span></p>
+<p class="small">Setiap sales mendapat link sendiri ke halaman ini. Pembeli yang datang dari link itu langsung
+terhubung ke WhatsApp sales tersebut.</p>"""
+        elif number:
+            # A link that ends in ?s=<code> points every WhatsApp button at that salesperson (see src/app.js).
+            people = {
+                person["code"].lower(): {"name": person["name"], "wa": phone_digits(person["whatsapp"]).lstrip("+")}
+                for person in page.get("sales") or []
+            }
+            general = f"Halo, saya lihat {project_name} di Unitdex. Saya mau tanya harga dan unit yang masih ada."
+            ask_html = f"""<section data-sales="{esc(json.dumps(people, ensure_ascii=False))}">
+<h2>Tanya marketing</h2>
+<p data-sales-note hidden></p>
+<p>{ask(general, f"WhatsApp marketing {project_name}", "button")}</p>
+<p class="small">Pesan Anda langsung masuk ke WhatsApp marketing proyek. Unitdex tidak menerima dan tidak menyimpan
+pesan itu.</p>
+</section>"""
+        else:
+            ask_html = ""
+
+        qr_name = page_path.strip("/").replace("/", "-") + ".svg"
+        qr_html = ""
+        if (SRC / "qr" / qr_name).exists():
+            qr_html = (
+                f'<p class="small">Untuk spanduk dan brosur: <a href="{root}assets/qr/{esc(qr_name)}" download>unduh kode QR '
+                "halaman ini</a>.</p>"
+            )
+
+        return f"""<div class="status checked">
+  <p>{status}</p>
+</div>
+
+<div class="figures">
+  {figures_html}
+</div>
+
+<h2>Price list{mark}</h2>
+<div class="table-scroll"><table>
+<thead><tr>{head}</tr></thead>
+<tbody>{"".join(rows)}</tbody>
+</table></div>
+{promo_html}
+{costs_html}
+{ask_html}
+{qr_html}"""
 
     def flpp_block(self, prices: list[int]) -> str:
         rules = self.settings["flpp"]
@@ -384,6 +581,14 @@ dibuka {date_id(rules["opened_on"])}. Bank tetap memeriksa riwayat kredit dan ke
             badges.append('<span class="tag quiet">Tidak ada penjualan tercatat 12 bulan terakhir</span>')
 
         prices = project["subsidised_prices"] + project["commercial_prices"]
+        price_label = "Harga di register"
+        checked = self.checked.get((self.area["slug"], project["slug"]))
+        if checked:
+            # The badge is the only difference in the list. A checked page does not move up: order stays by last sale.
+            tags.append("dicek")
+            badges.insert(0, '<span class="tag live">Sudah dicek developer</span>')
+            prices = [house_type["price"] for house_type in checked["types"]]
+            price_label = f"Price list {date_id(checked['price_list_on'])}"
         if not prices:
             price_text = "tidak tertulis"
         elif min(prices) == max(prices):
@@ -396,7 +601,7 @@ dibuka {date_id(rules["opened_on"])}. Bank tetap memeriksa riwayat kredit dan ke
   <div class="who">{esc(project["developer_name"])} · {esc(project["village"])}</div>
   <div>{"".join(badges)}</div>
   <dl>
-    <dt>Harga di register</dt><dd>{price_text}</dd>
+    <dt>{price_label}</dt><dd>{price_text}</dd>
     <dt>Belum terjual, subsidi</dt><dd>{project["unsold_subsidised"]}</dd>
     <dt>Belum terjual, komersil</dt><dd>{project["unsold_commercial"]}</dd>
     <dt>Penjualan terakhir tercatat</dt><dd>{date_id(project["last_sale"])}</dd>
@@ -464,6 +669,14 @@ dibuka {date_id(rules["opened_on"])}. Bank tetap memeriksa riwayat kredit dan ke
 <p>Belum ada. Halaman ini baru memuat proyek yang ada di register pemerintah, yang terutama menjual rumah subsidi.
 Proyek komersil di {esc(area_name)} ditambahkan setelah developernya mengirim price list.</p>"""
 
+        checked_here = sum(1 for district, _slug in self.checked if district == area_slug)
+        if checked_here:
+            checked_status = f"{checked_here} halaman sudah dicek developer."
+            checked_filter = '\n  <button type="button" data-filter="dicek" aria-pressed="false">Sudah dicek developer</button>'
+        else:
+            checked_status = "Belum ada halaman yang dicek developer."
+            checked_filter = ""
+
         if city_sections:
             city_section = f"""<h2>Semua {city_total} perumahan {esc(area_name)} di daftar Pemko Batam</h2>
 <p>Daftar perumahan dari Dinas Perumahan Kota Batam (Geoportal Hang Jebat), termasuk perumahan lama yang sudah habis
@@ -477,7 +690,7 @@ terjual. Nama developer ditulis seperti di daftar itu.</p>
 <p class="lede">{lede}</p>
 
 <div class="status">
-  <p><strong>Belum ada halaman yang dicek developer.</strong> {taken}
+  <p><strong>{checked_status}</strong> {taken}
   Developer mengisi register itu sendiri, jadi sebagian angka sudah lama.</p>
 </div>
 
@@ -504,7 +717,7 @@ menjual di bawah batas, tetapi angka lama biasanya berarti register belum diperb
   <button type="button" data-filter="all" aria-pressed="true">Semua</button>
   <button type="button" data-filter="aktif" aria-pressed="false">Aktif 90 hari terakhir</button>
   <button type="button" data-filter="subsidi" aria-pressed="false">Ada subsidi</button>
-  <button type="button" data-filter="komersil" aria-pressed="false">Ada komersil</button>
+  <button type="button" data-filter="komersil" aria-pressed="false">Ada komersil</button>{checked_filter}
 </div>
 <ul class="cards">
 {"".join(self.card(project) for project in projects)}
@@ -602,16 +815,52 @@ menjual di bawah batas, tetapi angka lama biasanya berarti register belum diperb
                 "<p><strong>Perhatian:</strong> register tidak mencatat penjualan dalam 12 bulan terakhir. "
                 "Bisa berarti proyek sudah tidak dipasarkan, atau developer belum memperbarui datanya.</p>"
             )
+        developer_note = ""
+        if project["developer_note"]:
+            developer_note = (
+                f'<p><strong>Catatan developer, {date_id(project["developer_note"]["date"])}:</strong> '
+                f'{esc(project["developer_note"]["text"])}</p>'
+            )
+
+        page_path = f"{self.area['slug']}/{project['slug']}/"
+        checked = self.checked.get((self.area["slug"], project["slug"]))
+        if checked:
+            self.checked_built.add((self.area["slug"], project["slug"]))
+            checked_prices = [house_type["price"] for house_type in checked["types"]]
+            subsidised_checked = [t["price"] for t in checked["types"] if t["kind"].lower() == "subsidi"]
+            flpp_html = self.flpp_block(subsidised_checked) if subsidised_checked else ""
+            calculator_html = self.calculator(
+                [(f'{t["name"]}, {t["kind"].lower()}, {rupiah(t["price"])}', t["price"]) for t in checked["types"]],
+                rate=str(rules["rate_percent"]) if len(subsidised_checked) == len(checked_prices) else "",
+                down=str(rules["min_down_payment_percent"]) if len(subsidised_checked) == len(checked_prices) else "10",
+            )
+            if not flpp_html:
+                calculator_html = "<h2>Perkiraan cicilan</h2>" + calculator_html
+            top_html = f"""{self.checked_blocks(checked, project["name"], "../../", page_path)}
+
+<h2>Angka register pemerintah, sebagai pembanding</h2>
+<p>Angka di bawah ini dari Sikumbang, register perumahan BP Tapera, diambil {date_id(self.pulled)}. Developer mengisi
+register itu sendiri, dan sebagian angkanya bisa lebih lama dari price list di atas.</p>
+{developer_note}"""
+            gaps_html = ""
+            claim_html = ""
+        else:
+            top_html = f"""<div class="status">
+  <p><strong>Belum dicek developer.</strong> Semua angka di halaman ini dari Sikumbang, register perumahan BP Tapera,
+  diambil {date_id(self.pulled)}. Developer mengisi register itu sendiri.</p>
+  {stale_note}
+  {developer_note}
+</div>"""
+            gaps_html = f"""<h2>Yang belum bisa kami cek</h2>
+<p>Register tidak memuat hal-hal ini. Hanya developer yang bisa mengisinya.</p>
+<ul class="gaps">{"".join(f"<li>{esc(gap)}</li>" for gap in GAPS)}</ul>"""
+            claim_html = self.claim_block("../../", project["name"], page_path)
 
         body = f"""<p class="crumbs"><a href="../../">Unitdex</a> / <a href="../">{esc(self.area["name"])}</a> / {esc(project["name"])}</p>
 <h1>{esc(project["name"])}</h1>
 <p class="lede">{esc(project["developer_name"])} · Kelurahan {esc(project["village"])}, {esc(self.area["name"])}, Batam</p>
 
-<div class="status">
-  <p><strong>Belum dicek developer.</strong> Semua angka di halaman ini dari Sikumbang, register perumahan BP Tapera,
-  diambil {date_id(self.pulled)}. Developer mengisi register itu sendiri.</p>
-  {stale_note}
-</div>
+{top_html}
 
 <div class="figures">
   <div class="figure"><div class="label">Subsidi belum terjual</div><div class="value">{whole(project["unsold_subsidised"])}</div>
@@ -642,9 +891,7 @@ baris terbaru yang paling mungkin berlaku. Batas harga rumah subsidi di Kepulaua
 {flpp_html}
 {calculator_html}
 
-<h2>Yang belum bisa kami cek</h2>
-<p>Register tidak memuat hal-hal ini. Hanya developer yang bisa mengisinya.</p>
-<ul class="gaps">{"".join(f"<li>{esc(gap)}</li>" for gap in GAPS)}</ul>
+{gaps_html}
 
 <h2>Kantor pemasaran menurut register</h2>
 <div class="table-scroll"><table>
@@ -660,19 +907,27 @@ pribadi; minta kuitansi atas nama perusahaan developer.</p>
 <span class="mono">{esc(project["id"])}</span></a>, terdaftar atas nama {esc(project["developer"])}
 ({esc(project["association"] or "asosiasi tidak tertulis")}). Diambil {date_id(self.pulled)}.</p>
 
-{self.claim_block("../../", project["name"])}
+{claim_html}
 """
-        prices = project["subsidised_prices"] + project["commercial_prices"]
-        price_phrase = f"harga di register mulai {rupiah(min(prices))}" if prices else "harga belum tertulis"
+        if checked:
+            description = (
+                f"{project['name']} oleh {project['developer_name']} di {project['village']}, Batam: price list developer "
+                f"{date_id(checked['price_list_on'])}, mulai {rupiah(min(checked_prices))}, "
+                f"{sum(t['units_left'] for t in checked['types'])} unit tersisa."
+            )
+        else:
+            prices = project["subsidised_prices"] + project["commercial_prices"]
+            price_phrase = f"harga di register mulai {rupiah(min(prices))}" if prices else "harga belum tertulis"
+            description = (
+                f"{project['name']} oleh {project['developer_name']} di {project['village']}, Batam: {price_phrase}, "
+                f"{project['unsold_subsidised'] + project['unsold_commercial']} unit belum terjual. "
+                f"Data Sikumbang {date_id(self.pulled)}."
+            )
         self.write(
-            f"{self.area['slug']}/{project['slug']}/index.html",
+            f"{page_path}index.html",
             self.layout(
                 title=f"{project['name']}, {self.area['name']}: harga dan sisa unit | Unitdex",
-                description=(
-                    f"{project['name']} oleh {project['developer_name']} di {project['village']}, Batam: {price_phrase}, "
-                    f"{project['unsold_subsidised'] + project['unsold_commercial']} unit belum terjual. "
-                    f"Data Sikumbang {date_id(self.pulled)}."
-                ),
+                description=description,
                 body=body,
                 depth=2,
             ),
@@ -703,14 +958,32 @@ pribadi; minta kuitansi atas nama perusahaan developer.</p>
         price_value = rupiah(project["price_from"]) if project["price_from"] else "tidak ditampilkan"
         price_label = "Harga mulai" if project["price_from"] else "Harga"
 
+        page_path = f"{self.area['slug']}/{project['slug']}/"
+        checked = self.checked.get((self.area["slug"], project["slug"]))
+        if checked:
+            self.checked_built.add((self.area["slug"], project["slug"]))
+            calculator_html = "<h2>Perkiraan cicilan</h2>" + self.calculator(
+                [(f'{t["name"]}, {t["kind"].lower()}, {rupiah(t["price"])}', t["price"]) for t in checked["types"]],
+                rate="",
+                down="10",
+            )
+            top_html = f"""{self.checked_blocks(checked, project["name"], "../../", page_path)}
+
+<h2>Menurut situs developer, sebagai pembanding</h2>
+<p>Bagian di bawah ini dari situs resmi developer, dibuka {date_id(opened)}.</p>"""
+            claim_html = ""
+        else:
+            top_html = f"""<div class="status">
+  <p><strong>Belum dicek developer.</strong> Halaman ini hanya memuat apa yang tertulis di situs resmi developer,
+  dibuka {date_id(opened)}. Proyek ini tidak ada di register Sikumbang.</p>
+</div>"""
+            claim_html = self.claim_block("../../", project["name"], page_path)
+
         body = f"""<p class="crumbs"><a href="../../">Unitdex</a> / <a href="../">{esc(self.area["name"])}</a> / {esc(project["name"])}</p>
 <h1>{esc(project["name"])}</h1>
 <p class="lede">{esc(project["developer"])} · {esc(project["area_as_written"])}, {esc(self.area["name"])}, Batam</p>
 
-<div class="status">
-  <p><strong>Belum dicek developer.</strong> Halaman ini hanya memuat apa yang tertulis di situs resmi developer,
-  dibuka {date_id(opened)}. Proyek ini tidak ada di register Sikumbang.</p>
-</div>
+{top_html}
 
 <div class="figures">
   <div class="figure"><div class="label">{price_label}</div><div class="value">{price_value}</div>
@@ -742,7 +1015,7 @@ pribadi; minta kuitansi atas nama perusahaan developer.</p>
 <ul>{sources}</ul>
 <p class="small">Dibuka {date_id(opened)}.</p>
 
-{self.claim_block("../../", project["name"])}
+{claim_html}
 """
         price_phrase = f"harga mulai {rupiah(project['price_from'])}" if project["price_from"] else "harga tidak ditampilkan"
         self.write(
@@ -798,8 +1071,8 @@ pribadi; minta kuitansi atas nama perusahaan developer.</p>
     <div class="note">menurut register, {date_id(latest_pull)}</div></div>
   <div class="figure"><div class="label">Proyek aktif</div><div class="value">{active}</div>
     <div class="note">ada penjualan 90 hari terakhir</div></div>
-  <div class="figure"><div class="label">Dicek developer</div><div class="value">0</div>
-    <div class="note">situs baru dibuka</div></div>
+  <div class="figure"><div class="label">Dicek developer</div><div class="value">{len(self.checked)}</div>
+    <div class="note">{"price list dikirim developer" if self.checked else "situs baru dibuka"}</div></div>
 </div>
 
 <h2>Kenapa situs ini ada</h2>
@@ -950,7 +1223,7 @@ dibangun), dalam pembangunan, dan ready stock. Unit berstatus "proses bank" dan 
 
 <h2>Yang belum kami lakukan</h2>
 <ul>
-  <li>Belum ada developer yang memeriksa halamannya.</li>
+  <li>{f"Baru {len(self.checked)} halaman yang sudah diperiksa developernya." if self.checked else "Belum ada developer yang memeriksa halamannya."}</li>
   <li>Nomor telepon kantor pemasaran belum kami coba hubungi.</li>
   <li>Kami belum mengunjungi lokasi proyek.</li>
   <li>Daftar proyek komersil belum lengkap.</li>
@@ -969,26 +1242,13 @@ dibangun), dalam pembangunan, dan ready stock. Unit berstatus "proses bank" dan 
     def build_demo(self) -> None:
         """A made-up project that shows what a developer gets. Never indexed, labelled on every block."""
         rules = self.settings["flpp"]
-        types = [
-            ("Tipe 30/60", "Subsidi", "2 KT, 1 KM", 173000000, 14),
-            ("Tipe 36/72", "Komersil", "2 KT, 1 KM", 245000000, 9),
-            ("Tipe 45/84", "Komersil", "3 KT, 1 KM", 318000000, 4),
+        page = load_json("checked_page_example.json")
+        check_checked_page(page, "data/checked_page_example.json")
+        options = [
+            (f'{house_type["name"]} ({house_type["kind"].lower()}) {rupiah(house_type["price"])}', house_type["price"])
+            for house_type in page["types"]
         ]
-        type_rows = "".join(
-            f'<tr><td>{name}</td><td>{kind}</td><td>{rooms}</td><td class="num">{rupiah(price)}</td><td class="num">{left}</td></tr>'
-            for name, kind, rooms, price, left in types
-        )
-        costs = [
-            ("Booking fee", 2000000, "dipotong dari uang muka"),
-            ("Uang muka tipe 30/60 (1%)", 1730000, "bisa dicicil 3 kali"),
-            ("AJB dan balik nama", 0, "ditanggung developer"),
-            ("BPHTB", 0, "ditanggung developer untuk tipe subsidi"),
-            ("Biaya bank dan asuransi", 4500000, "perkiraan, dibayar saat akad"),
-        ]
-        cost_rows = "".join(
-            f'<tr><td>{label}</td><td class="num">{rupiah(amount)}</td><td>{note}</td></tr>' for label, amount, note in costs
-        )
-        options = [(f"{name} ({kind.lower()}) {rupiah(price)}", price) for name, kind, _rooms, price, _left in types]
+        subsidised = [house_type["price"] for house_type in page["types"] if house_type["kind"].lower() == "subsidi"]
         body = f"""<p class="crumbs"><a href="../">Unitdex</a> / Contoh halaman</p>
 <h1>Contoh Residence</h1>
 <p class="lede">PT Contoh Developer · Kelurahan Contoh, Batam</p>
@@ -997,37 +1257,10 @@ dibangun), dalam pembangunan, dan ready stock. Unit berstatus "proses bank" dan 
   <p><strong>Ini contoh. Proyek ini tidak ada.</strong> Semua nama dan angka di halaman ini karangan, untuk
   menunjukkan bentuk halaman yang sudah dicek developer.</p>
 </div>
-<div class="status checked">
-  <p><strong>Sudah dicek developer.</strong> Price list dikirim marketing proyek pada 1 Des 2026. Sisa unit
-  diperbarui 6 Des 2026. <span class="small">(contoh tulisan)</span></p>
-</div>
+{self.checked_blocks(page, "Contoh Residence", "../", "contoh/", demo=True)}
 
-<div class="figures">
-  <div class="figure"><div class="label">Harga mulai</div><div class="value">{rupiah(173000000)}</div><div class="note">contoh</div></div>
-  <div class="figure"><div class="label">Sisa unit</div><div class="value">27</div><div class="note">contoh</div></div>
-  <div class="figure"><div class="label">UWT berakhir</div><div class="value">2054</div><div class="note">contoh</div></div>
-  <div class="figure"><div class="label">Serah terima</div><div class="value">Jun 2027</div><div class="note">contoh</div></div>
-</div>
-
-<h2>Price list <span class="small">(contoh)</span></h2>
-<div class="table-scroll"><table>
-<thead><tr><th>Tipe</th><th>Jenis</th><th>Kamar</th><th class="num">Harga</th><th class="num">Sisa unit</th></tr></thead>
-<tbody>{type_rows}</tbody>
-</table></div>
-
-<h2>Rincian biaya <span class="small">(contoh)</span></h2>
-<div class="table-scroll"><table>
-<thead><tr><th>Biaya</th><th class="num">Jumlah</th><th>Keterangan</th></tr></thead>
-<tbody>{cost_rows}</tbody>
-</table></div>
-
-{self.flpp_block([173000000])}
+{self.flpp_block(subsidised)}
 {self.calculator(options, rate=str(rules["rate_percent"]), down=str(rules["min_down_payment_percent"]))}
-
-<h2>Tanya marketing</h2>
-<p>Di halaman asli, tombol ini membuka WhatsApp marketing proyek dengan pesan yang sudah terisi:</p>
-<p class="mono">"Halo, saya lihat Tipe 30/60 di Unitdex, harga Rp173.000.000. Apakah masih ada unit?"</p>
-<p><span class="button" aria-disabled="true">WhatsApp marketing (contoh, tidak aktif)</span></p>
 
 <section class="claim">
   <h3>Mau halaman seperti ini untuk proyek Anda?</h3>
@@ -1048,8 +1281,11 @@ dibangun), dalam pembangunan, dan ready stock. Unit berstatus "proses bank" dan 
     def build_static(self) -> None:
         assets = OUT / "assets"
         assets.mkdir(parents=True, exist_ok=True)
-        for name in ("theme.css", "site.css", "app.js", "icon.svg"):
+        for name in ("theme.css", "site.css", "app.js", "icon.svg", "og.png"):
             shutil.copyfile(SRC / name, assets / name)
+        # QR codes for banners, one per checked page, made once with tools/make_qr.py.
+        if (SRC / "qr").exists():
+            shutil.copytree(SRC / "qr", assets / "qr", dirs_exist_ok=True)
         (OUT / ".nojekyll").write_text("", encoding="utf-8")
 
         site_url = self.settings["site_url"]
@@ -1140,8 +1376,15 @@ dibangun), dalam pembangunan, dan ready stock. Unit berstatus "proses bank" dan 
         self.build_demo()
         self.build_static()
         self.write_project_index()
+        unknown = sorted(set(self.checked) - self.checked_built)
+        if unknown:
+            names = ", ".join(f"{district}/{slug}" for district, slug in unknown)
+            raise SystemExit(f"data/checked_pages.json: no project page at {names}. Check the district and slug.")
         print(f"{len(self.written)} pages -> {OUT}")
-        print(f"indexable: {self.settings['indexable']} | contact shown: {bool(self.settings['contact_whatsapp'].strip())}")
+        print(
+            f"indexable: {self.settings['indexable']} | contact shown: {bool(self.settings['contact_whatsapp'].strip())} | "
+            f"checked pages: {len(self.checked)}"
+        )
 
 
 if __name__ == "__main__":

@@ -24,19 +24,69 @@ Only counts per status and dates are kept. No per-unit rows and no buyer data ar
 
 ## Refresh
 
+Every Monday at 05:17 Batam time, the workflow `Refresh and publish` pulls all five districts from the
+register, rebuilds the site, runs the checks, and publishes only if they pass. A district whose pull
+fails keeps its last snapshot and its older date; a snapshot older than 14 days stops the publish.
+
+By hand:
+
 ```
-python tools/pull_sikumbang.py 217103 sekupang    # one to two minutes each
-python tools/pull_sikumbang.py 217107 sei-beduk
-python tools/pull_sikumbang.py 217111 sagulung
-python tools/pull_sikumbang.py 217104 nongsa
-python tools/pull_sikumbang.py 217112 batu-aji
-python build.py                                   # writes docs/
+python tools/refresh_all.py        # every district in data/site.json; took 31 minutes for all five on 10 Dec 2026
+python build.py                    # writes docs/
+python tools/check_site.py --against HEAD --max-age 14
+python tools/test_paid_path.py
 ```
 
 Districts are listed in `data/site.json` under `districts`. A district gets pages once its
 `data/sikumbang_<slug>.json` exists.
 
-Settings are in `data/site.json`. The site stays `noindex` until `indexable` is true and a contact
-WhatsApp number is set.
+## Going public
+
+The site is `noindex` and shows no contact number until one command sets both:
+
+```
+python tools/set_public.py --whatsapp 081234567890
+python build.py
+```
+
+Or without a computer: GitHub > Actions > Refresh and publish > Run workflow, type the number.
+From then on every project page has a "Klaim lewat WhatsApp" button that opens a chat with the project
+name and page address already typed, and search engines get a sitemap. The number is public on the
+site and in the workflow log, so use a business number. `python tools/set_public.py --off` undoes it.
+
+## Checked pages (what a developer pays for)
+
+When a developer sends a price list:
+
+1. Copy `data/checked_page_example.json` into the `pages` list of `data/checked_pages.json`.
+   Set `district` and `slug` to the project's address on the site (`sekupang` and `renggali-sakura`
+   for `/sekupang/renggali-sakura/`), then fill in types, prices, units left, costs, UWT year,
+   handover, and `marketing_whatsapp`.
+2. Each salesperson goes under `sales` with a short `code`. Their own link is the page address with
+   `?s=<code>` behind it; buyers who arrive through it reach that salesperson's WhatsApp.
+3. `python tools/make_qr.py sekupang/renggali-sakura` makes the QR code for banners (needs `pip install segno`).
+4. `python build.py`, check, commit. The page now carries "Sudah dicek developer" with both dates,
+   the price list, a WhatsApp button per type, and the register's numbers below as a comparison.
+5. Weekly: change `units_left` and `units_updated_on` from what the developer reports.
+   Sold out: set `"sold_out": true`, and stop billing.
+
+The example page on the site (`/contoh/`) is drawn from `data/checked_page_example.json` by the same code.
+
+## Corrections
+
+Free, and they survive every refresh. In `data/corrections.json`, by register location ID
+(shown under "Sumber" on each page):
+
+- `hide_projects`: the page is no longer built.
+- `hide_office_contacts`: the page stays, without the sales office rows.
+- `notes`: `{"<ID>": {"date": "2026-12-10", "text": "..."}}` shows the developer's note at the top of the page.
+
+## Checks
+
+`tools/check_site.py` stops a publish when it finds anything that looks like personal data, a pull
+that lost more than 30% of a district's projects, a page count or home-page total that disagrees with
+the snapshots, a broken link, a public site without a contact number, or a removed page that came back.
+`tools/test_paid_path.py` builds a throw-away copy with a made-up number, one checked page and one
+correction of each kind, and looks at the result.
 
 Unitdex is not an agent and not a developer. It takes no sales commission and holds no buyer money.

@@ -2,6 +2,7 @@
 
     python tools/pull_sikumbang.py                 # Sekupang, writes data/sikumbang_sekupang.json
     python tools/pull_sikumbang.py 217111 sagulung # another district
+    python tools/refresh_all.py                    # every district in data/site.json
 
 Only facts a buyer can already read on sikumbang.tapera.go.id are kept: project, developer,
 house types, prices, unit counts and the sales office.
@@ -13,6 +14,7 @@ and no personal data is written to disk. Keep it that way.
 
 from __future__ import annotations
 
+import http.client
 import json
 import sys
 import time
@@ -29,6 +31,8 @@ HEADERS = {
 }
 PAGE_SIZE = 18
 PAUSE_SECONDS = 0.7
+# The register drops connections now and then. Wait this long before each further try.
+RETRY_WAITS_SECONDS = (3, 10, 30)
 WIB = timezone(timedelta(hours=7))
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
@@ -36,8 +40,18 @@ DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
 def get_json(path: str):
     request = urllib.request.Request(BASE + path, headers=HEADERS)
-    with urllib.request.urlopen(request, timeout=40) as response:
-        return json.loads(response.read().decode("utf-8"))
+    for wait in (*RETRY_WAITS_SECONDS, None):
+        try:
+            with urllib.request.urlopen(request, timeout=40) as response:
+                return json.loads(response.read().decode("utf-8"))
+        except urllib.error.HTTPError as error:
+            # "Not found" and "forbidden" will not get better by asking again.
+            if wait is None or (error.code < 500 and error.code != 429):
+                raise
+        except (urllib.error.URLError, http.client.HTTPException, OSError, json.JSONDecodeError):
+            if wait is None:
+                raise
+        time.sleep(wait)
 
 
 def clean(value) -> str:
@@ -135,16 +149,14 @@ def tidy_location(row: dict) -> dict:
     }
 
 
-def main() -> None:
-    district_code = sys.argv[1] if len(sys.argv) > 1 else "217103"
-    district_slug = sys.argv[2] if len(sys.argv) > 2 else "sekupang"
-
+def pull(district_code: str, district_slug: str) -> Path:
+    """Pull one district and save it. The file is replaced only after the whole pull worked."""
     projects = []
     for row in list_locations(district_code):
         project = tidy_location(row)
         project["units"] = count_units(project["id"])
         projects.append(project)
-        print(f"  {project['id']}  {project['register_name']}")
+        print(f"  {project['id']}  {project['register_name']}", flush=True)
         time.sleep(PAUSE_SECONDS)
 
     snapshot = {
@@ -155,8 +167,15 @@ def main() -> None:
     }
     target = DATA_DIR / f"sikumbang_{district_slug}.json"
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps(snapshot, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"{len(projects)} projects -> {target}")
+    target.write_text(json.dumps(snapshot, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+    print(f"{len(projects)} projects -> {target}", flush=True)
+    return target
+
+
+def main() -> None:
+    district_code = sys.argv[1] if len(sys.argv) > 1 else "217103"
+    district_slug = sys.argv[2] if len(sys.argv) > 2 else "sekupang"
+    pull(district_code, district_slug)
 
 
 if __name__ == "__main__":

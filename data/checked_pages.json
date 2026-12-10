@@ -1,0 +1,4 @@
+{
+ "how_to": "One entry per project whose developer sent a price list and approved the page. Copy data/checked_page_example.json, set district and slug to the project's address on the site, fill in what the developer sent. See README, 'Checked pages'.",
+ "pages": []
+}
