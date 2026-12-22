@@ -1,7 +1,7 @@
 {
  "source": "Sikumbang, BP Tapera (https://sikumbang.tapera.go.id/)",
  "district_code": "217111",
- "pulled_at": "2026-12-10T20:49+07:00",
+ "pulled_at": "2026-12-22T19:13+07:00",
  "projects": [
   {
    "id": "BTM1110062022T001",
@@ -704,7 +704,7 @@
    "association": "REI",
    "latitude": "1.0255447222222223",
    "longitude": "103.99653083333334",
-   "listed_subsidised_left": 7,
+   "listed_subsidised_left": 3,
    "listed_commercial_left": 4,
    "house_types": [
     {
@@ -796,19 +796,19 @@
    ],
    "source_url": "https://sikumbang.tapera.go.id/lokasi-perumahan/BTM1110012023T002",
    "units": {
-    "units_on_siteplan": 159,
+    "units_on_siteplan": 161,
     "status_counts": {
-     "dibooking": 5,
+     "dibooking": 6,
      "komersil": 4,
-     "subsidi": 7,
-     "terjual": 143
+     "subsidi": 3,
+     "terjual": 148
     },
-    "last_sale_date": "2026-12-07",
+    "last_sale_date": "2026-12-17",
     "sales_by_year": {
      "2023": 41,
      "2024": 53,
      "2025": 36,
-     "2026": 13
+     "2026": 18
     }
    }
   },
@@ -989,7 +989,7 @@
    "association": "REI",
    "latitude": "1.021762099722222",
    "longitude": "103.9651058",
-   "listed_subsidised_left": 33,
+   "listed_subsidised_left": 30,
    "listed_commercial_left": 0,
    "house_types": [
     {
@@ -1023,13 +1023,13 @@
    "units": {
     "units_on_siteplan": 47,
     "status_counts": {
-     "dibooking": 6,
-     "subsidi": 33,
-     "terjual": 8
+     "dibooking": 4,
+     "subsidi": 30,
+     "terjual": 13
     },
-    "last_sale_date": "2026-12-07",
+    "last_sale_date": "2026-12-21",
     "sales_by_year": {
-     "2026": 8
+     "2026": 13
     }
    }
   },
@@ -1147,15 +1147,15 @@
    "units": {
     "units_on_siteplan": 154,
     "status_counts": {
-     "dibooking": 4,
-     "ready": 8,
+     "dibooking": 3,
+     "ready": 7,
      "subsidi": 38,
-     "terjual": 104
+     "terjual": 106
     },
-    "last_sale_date": "2026-11-19",
+    "last_sale_date": "2026-12-15",
     "sales_by_year": {
      "2025": 85,
-     "2026": 19
+     "2026": 21
     }
    }
   },
@@ -1233,15 +1233,15 @@
    "units": {
     "units_on_siteplan": 221,
     "status_counts": {
-     "dibooking": 4,
+     "dibooking": 3,
      "komersil": 2,
-     "ready": 28,
-     "terjual": 187
+     "ready": 27,
+     "terjual": 189
     },
-    "last_sale_date": "2026-12-01",
+    "last_sale_date": "2026-12-21",
     "sales_by_year": {
      "2025": 41,
-     "2026": 146
+     "2026": 148
     }
    }
   },
@@ -1255,7 +1255,7 @@
    "association": "HIMPERRA",
    "latitude": "1",
    "longitude": "104.01666666666667",
-   "listed_subsidised_left": 63,
+   "listed_subsidised_left": 56,
    "listed_commercial_left": 48,
    "house_types": [
     {
@@ -1304,15 +1304,15 @@
    "units": {
     "units_on_siteplan": 246,
     "status_counts": {
-     "dibooking": 6,
+     "dibooking": 12,
      "komersil": 48,
-     "subsidi": 63,
-     "terjual": 129
+     "subsidi": 56,
+     "terjual": 130
     },
-    "last_sale_date": "2026-12-01",
+    "last_sale_date": "2026-12-15",
     "sales_by_year": {
      "2025": 15,
-     "2026": 114
+     "2026": 115
     }
    }
   },
@@ -1426,7 +1426,7 @@
    "association": "REI",
    "latitude": "1.0073017",
    "longitude": "104.0169452",
-   "listed_subsidised_left": 25,
+   "listed_subsidised_left": 27,
    "listed_commercial_left": 0,
    "house_types": [
     {
@@ -1533,16 +1533,15 @@
    ],
    "source_url": "https://sikumbang.tapera.go.id/lokasi-perumahan/BTM1110012026T001",
    "units": {
-    "units_on_siteplan": 81,
+    "units_on_siteplan": 84,
     "status_counts": {
-     "dibooking": 6,
-     "ready": 1,
-     "subsidi": 25,
-     "terjual": 49
+     "dibooking": 7,
+     "subsidi": 27,
+     "terjual": 50
     },
-    "last_sale_date": "2026-12-07",
+    "last_sale_date": "2026-12-17",
     "sales_by_year": {
-     "2026": 49
+     "2026": 50
     }
    }
   },
@@ -1635,15 +1634,15 @@
    "units": {
     "units_on_siteplan": 433,
     "status_counts": {
-     "dibooking": 46,
+     "dibooking": 38,
      "komersil": 133,
-     "ready": 100,
+     "ready": 87,
      "subsidi": 26,
-     "terjual": 128
+     "terjual": 149
     },
-    "last_sale_date": "2026-12-07",
+    "last_sale_date": "2026-12-21",
     "sales_by_year": {
-     "2026": 128
+     "2026": 149
     }
    }
   },
@@ -1706,9 +1705,9 @@
    "units": {
     "units_on_siteplan": 212,
     "status_counts": {
-     "dibooking": 6,
+     "dibooking": 11,
      "komersil": 4,
-     "ready": 19,
+     "ready": 14,
      "subsidi": 1,
      "terjual": 182
     },
@@ -1728,7 +1727,7 @@
    "association": "HIMPERRA",
    "latitude": "1.0214463999999999",
    "longitude": "103.96810769999566",
-   "listed_subsidised_left": 162,
+   "listed_subsidised_left": 136,
    "listed_commercial_left": 97,
    "house_types": [
     {
@@ -1777,15 +1776,15 @@
    "units": {
     "units_on_siteplan": 366,
     "status_counts": {
-     "dibooking": 39,
+     "dibooking": 38,
      "komersil": 97,
-     "ready": 61,
-     "subsidi": 162,
-     "terjual": 7
+     "ready": 71,
+     "subsidi": 136,
+     "terjual": 24
     },
-    "last_sale_date": "2026-12-09",
+    "last_sale_date": "2026-12-22",
     "sales_by_year": {
-     "2026": 7
+     "2026": 24
     }
    }
   }

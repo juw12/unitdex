@@ -1,7 +1,7 @@
 {
  "source": "Sikumbang, BP Tapera (https://sikumbang.tapera.go.id/)",
  "district_code": "217104",
- "pulled_at": "2026-12-10T20:52+07:00",
+ "pulled_at": "2026-12-22T19:14+07:00",
  "projects": [
   {
    "id": "BTM0410022023T001",
@@ -588,7 +588,7 @@
    "association": "REI",
    "latitude": "1.1588344997222222",
    "longitude": "104.12160759999999",
-   "listed_subsidised_left": 170,
+   "listed_subsidised_left": 168,
    "listed_commercial_left": 0,
    "house_types": [
     {
@@ -667,17 +667,17 @@
    "units": {
     "units_on_siteplan": 282,
     "status_counts": {
-     "dibooking": 7,
-     "subsidi": 170,
-     "terjual": 105
+     "dibooking": 6,
+     "subsidi": 168,
+     "terjual": 108
     },
-    "last_sale_date": "2026-12-07",
+    "last_sale_date": "2026-12-21",
     "sales_by_year": {
      "2022": 5,
      "2023": 7,
      "2024": 4,
      "2025": 48,
-     "2026": 41
+     "2026": 44
     }
    }
   },
@@ -945,8 +945,8 @@
    "association": "REI",
    "latitude": "1.1590049999999998",
    "longitude": "104.11834277777777",
-   "listed_subsidised_left": 20,
-   "listed_commercial_left": 63,
+   "listed_subsidised_left": 15,
+   "listed_commercial_left": 62,
    "house_types": [
     {
      "name": "23",
@@ -979,16 +979,16 @@
    "units": {
     "units_on_siteplan": 204,
     "status_counts": {
-     "dibooking": 8,
-     "komersil": 63,
+     "dibooking": 5,
+     "komersil": 62,
      "ready": 4,
-     "subsidi": 20,
-     "terjual": 109
+     "subsidi": 15,
+     "terjual": 118
     },
-    "last_sale_date": "2026-12-07",
+    "last_sale_date": "2026-12-17",
     "sales_by_year": {
      "2025": 37,
-     "2026": 72
+     "2026": 81
     }
    }
   },
@@ -1128,7 +1128,7 @@
    "association": "REI",
    "latitude": "1.148684",
    "longitude": "104.10641199999999",
-   "listed_subsidised_left": 143,
+   "listed_subsidised_left": 130,
    "listed_commercial_left": 0,
    "house_types": [
     {
@@ -1162,14 +1162,14 @@
    "units": {
     "units_on_siteplan": 202,
     "status_counts": {
-     "dibooking": 1,
-     "ready": 35,
-     "subsidi": 143,
-     "terjual": 23
+     "dibooking": 11,
+     "ready": 37,
+     "subsidi": 130,
+     "terjual": 24
     },
-    "last_sale_date": "2026-12-01",
+    "last_sale_date": "2026-12-21",
     "sales_by_year": {
-     "2026": 23
+     "2026": 24
     }
    }
   }
